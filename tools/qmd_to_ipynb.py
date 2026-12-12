@@ -55,6 +55,10 @@ def section_titles(files):
 def clean_markdown(text, titles):
     text = re.sub(r"\s*\{#sec-[\w-]+[^}]*\}", "", text)          # heading anchors
     text = re.sub(r"\s*\{\.unnumbered\}", "", text)
+    # Chapter infographics: drop Quarto attributes, keep alt text, and point the
+    # path one level up because the notebook lives in notebooks/.
+    text = re.sub(r'!\[\]\((images/[^)]+)\)\{fig-alt="([^"]*)"[^}]*\}',
+                  lambda m: f"![{m.group(2)}](../{m.group(1)})", text)
     text = re.sub(r"@(sec-[\w-]+)", lambda m: f"*“{titles.get(m.group(1), m.group(1))}”*", text)
 
     def callout(m):

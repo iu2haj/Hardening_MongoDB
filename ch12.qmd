@@ -1,5 +1,7 @@
 # Optimizing a Hardened Database {#sec-ch12}
 
+![](images/ch12.png){fig-alt="Infographic contrasting repeated KMS round-trips, bloated .esc and .ecoc collections and missing indexes, with connection pooling, DEK caching, calibrated Queryable Encryption range bounds, compaction and targeted indexes." fig-align="center" width="100%"}
+
 ## Key Caching (DEK) and Connection Pooling in PyMongo {#sec-ch12-pool}
 
 > **Scope:** Connection factory of every production service. MongoClient is created once per process and reused.

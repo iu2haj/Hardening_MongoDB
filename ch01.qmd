@@ -1,5 +1,7 @@
 # The Insurance and Pension Case Study {#sec-ch01}
 
+![](images/ch01.png){fig-alt="Infographic contrasting a single unencrypted WiredTiger file whose PII, health codes, IBANs and income an attacker reads as raw strings, with a Pydantic v2 validation gate feeding segregated customers, health_profiles, payment_methods and contracts collections on replica set rs0." fig-align="center" width="100%"}
+
 ## Business Context and Data Value {#sec-ch01-business}
 
 Woodgrove Insurance is an enterprise financial institution managing Term Life and Accident insurance policies and a private Open Pension Fund. Databases storing insurance and pension assets represent high-value targets for threat actors because they aggregate four critical categories of sensitive data:

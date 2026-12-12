@@ -1,5 +1,7 @@
 # Full Simulation: Red Team vs. Blue Team {#sec-ch15}
 
+![](images/ch15.png){fig-alt="Infographic of the six-phase red team kill chain (sniffing, authentication bypass, dropDatabase, find queries, .wt theft and bulk scraping) and how each phase is blocked, neutralized or detected by mTLS, X.509, RBAC, CSFLE and QE, AES-256-GCM and WG-DET-02." fig-align="center" width="100%"}
+
 ## Attack Scenario (Kill Chain) {#sec-ch15-killchain}
 
 ```text

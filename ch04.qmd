@@ -1,5 +1,7 @@
 # Advanced Authentication and 2FA/MFA Solutions {#sec-ch04}
 
+![](images/ch04.png){fig-alt="Infographic contrasting hard-coded credentials and unauthenticated access attempts, with passwordless authentication: OIDC plus MFA through an identity provider for human DBAs and X.509 client certificates for Python microservices, both via MongoDB $external." fig-align="center" width="100%"}
+
 ## Why SCRAM-SHA-256 Is Not Enough {#sec-ch04-scram}
 
 Static credential mechanisms such as SCRAM-SHA-256 are susceptible to credential stuffing, password reuse, and weak secret storage in application code.

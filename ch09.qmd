@@ -1,5 +1,7 @@
 # Database and Collection Anonymization {#sec-ch09}
 
+![](images/ch09.png){fig-alt="Infographic contrasting automated reconnaissance that instantly finds descriptively named databases and collections, with a namespace mapper that exposes only opaque identifiers such as db_wg_9f4a and c_02_f3 and stalls automated discovery." fig-align="center" width="100%"}
+
 ## Security through Obscurity as Defense in Depth {#sec-ch09-obscurity}
 
 Exposing intuitive collection names (`customers`, `payment_methods`, `health_profiles`) simplifies automated reconnaissance by threat actors following initial access. Obfuscating namespace identifiers forces attackers to manually inspect and infer collection schemas, delaying automated exfiltration.

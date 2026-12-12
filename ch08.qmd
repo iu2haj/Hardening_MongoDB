@@ -1,5 +1,7 @@
 # Asymmetric Encryption of Identity Data and Crypto-Shredding {#sec-ch08}
 
+![](images/ch08.png){fig-alt="Infographic contrasting a compromised front end holding symmetric keys that expose historical KYC records and WORM backups that block GDPR Article 17 erasure, with a front end holding only an RSA public key, the private key in a back-office HSM, and crypto-shredding of per-user DEKs that makes backups unreadable." fig-align="center" width="100%"}
+
 ## Separating Data Collection (Front-End) from Reading (Back-Office) {#sec-ch08-sep}
 
 To protect sensitive onboarding data, Woodgrove Insurance implements asymmetric hybrid encryption (`RSA-OAEP-4096` + `AES-256-GCM`):

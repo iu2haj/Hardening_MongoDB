@@ -1,5 +1,7 @@
 # User Profile Restriction, Granular RBAC, and Read-Only Views {#sec-ch05}
 
+![](images/ch05.png){fig-alt="Infographic contrasting a call-center operator holding an over-permissive readWrite role on every collection, with least-privilege roles for KYC, health underwriting and SEPA billing and a masked read-only view for call-center support." fig-align="center" width="100%"}
+
 ## Danger of Built-In Roles and RBAC Matrix {#sec-ch05-matrix}
 
 Granting default roles like `readWrite` violates the Principle of Least Privilege (PoLP). Application services must be constrained strictly to their functional domains.
