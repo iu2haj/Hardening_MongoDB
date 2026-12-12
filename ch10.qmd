@@ -1,5 +1,7 @@
 # Field Name Anonymization {#sec-ch10}
 
+![](images/ch10.png){fig-alt="Infographic contrasting verbose BSON field names that enable schema inference and bloat the WiredTiger cache, with Pydantic v2 alias mapping to short tokens combined with CSFLE, defeating schema inference and reducing cache usage." fig-align="center" width="100%"}
+
 ## Security and WiredTiger Side Benefits {#sec-ch10-benefits}
 
 BSON documents repeat field names in every stored record. Replacing long keys (`medical_condition_icd10_code`) with compact opaque tokens (`f01`) yields two core benefits:

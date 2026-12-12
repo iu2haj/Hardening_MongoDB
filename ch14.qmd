@@ -1,5 +1,7 @@
 # Proactive Alerts and Fraud Detection {#sec-ch14}
 
+![](images/ch14.png){fig-alt="Infographic contrasting undetected fraudulent SEPA IBAN changes and silent bulk scraping of health profiles, with a change-stream detector WG-DET-01 that alerts the SOC on IBAN changes and an audit monitor WG-DET-02 that revokes sessions on excessive read rates." fig-align="center" width="100%"}
+
 ## Detection Rules for Insurance Fraud and Exfiltration {#sec-ch14-rules}
 
 | Rule Identifier | Trigger Event Vector | Target Pattern | Severity Level | Response Action | Regulatory Driver |

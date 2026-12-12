@@ -1,5 +1,7 @@
 # Impact of Security Controls on Read and Write Performance {#sec-ch11}
 
+![](images/ch11.png){fig-alt="Infographic contrasting heavy cryptography applied everywhere, with higher write latency and CPU spikes, against layered security matched to data sensitivity, where mTLS, encryption at rest and selective CSFLE add little overhead." fig-align="center" width="100%"}
+
 ## Benchmarking Methodology {#sec-ch11-method}
 
 Performance evaluations were conducted on a dataset of 100,000 documents using a 70% Read / 30% Write workload distribution across 16 concurrent threads. We measure p50, p95, and p99 latency percentiles alongside throughput (ops/sec) and CPU/RAM utilization.

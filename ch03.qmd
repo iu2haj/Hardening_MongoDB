@@ -1,5 +1,7 @@
 # Network Hardening, mTLS, and Encryption at Rest {#sec-ch03}
 
+![](images/ch03.png){fig-alt="Infographic contrasting cleartext BSON traffic intercepted by tcpdump and stolen unencrypted .wt files, with an mTLS tunnel using certificates from an internal CA and WiredTiger AES-256-GCM encryption at rest with keys managed through KMIP or an HSM." fig-align="center" width="100%"}
+
 ## Network Hardening and Data in Transit {#sec-ch03-transit}
 
 Unencrypted database traffic allows local attackers or compromised container sidecars to intercept cleartext BSON frames containing PII and PHI.

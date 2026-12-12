@@ -1,5 +1,7 @@
 # Threat Modeling and Attack Surface {#sec-ch02}
 
+![](images/ch02.png){fig-alt="Infographic contrasting an exposed MongoDB on port 27017 reached by insiders, compromised microservices, network sniffers and NoSQL injection that bypasses KYC lookup, with a private MongoDB protected by RBAC, mTLS, TLS, Pydantic regex validation and a secure query builder, mapped to the STRIDE model." fig-align="center" width="100%"}
+
 ## Applying STRIDE to the Insurance Database {#sec-ch02-stride}
 
 | Threat Category | Specific Vector in Woodgrove Context | Business & Regulatory Impact | Technical Mitigation |

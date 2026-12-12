@@ -1,5 +1,7 @@
 # Queryable Encryption (QE) for Health and Income Data {#sec-ch07}
 
+![](images/ch07.png){fig-alt="Infographic contrasting range queries that fail on CSFLE-encrypted BMI and income fields and force insecure client-side scans, with Queryable Encryption range queries resolved on the server through search tokens and the .esc and .ecoc metadata collections, without server-side decryption." fig-align="center" width="100%"}
+
 ## Limits of CSFLE and QE Architecture {#sec-ch07-arch}
 
 While CSFLE supports deterministic equality checks, it cannot perform range operations (`$gt`, `$lt`, `$gte`, `$lte`) on encrypted values without exposing plaintext to the server. Queryable Encryption (QE) addresses this by introducing expressive queries on randomized encrypted data using structured encryption schemes. In MongoDB 9.0, QE supports **equality** and **range** queries, and **prefix**, **suffix**, and **substring** queries on encrypted strings (generally available since 9.0).

@@ -1,5 +1,7 @@
 # Targeted Audit Logging {#sec-ch13}
 
+![](images/ch13.png){fig-alt="Infographic contrasting log flooding and local audit.json files exposed to a root attacker, with a targeted JSON audit filter for failed authChecks, DDL, role changes and sensitive collections, streamed over rsyslog TLS to SIEM and WORM storage." fig-align="center" width="100%"}
+
 ## Filtering Strategy: Targeted Audit vs. Log Flooding {#sec-ch13-filter}
 
 Two regulations define what the audit trail must prove. GDPR Art. 5(2) makes Woodgrove *accountable*: it must be able to demonstrate compliance, and Art. 33(5) requires every personal data breach to be documented with its facts, effects and remedial action. PCI DSS Requirement 10 is more prescriptive. Woodgrove applies it to the card-token CDE, and as an internal standard to bank data. It requires logs of all individual user access to account data (10.2.1.1), all actions by administrative accounts (10.2.1.2), invalid logical access attempts (10.2.1.4), and changes to identification, authentication and privileges (10.2.1.5). The logs must be protected from modification (10.3.2), retained for 12 months, and kept immediately available for the most recent three months (10.5.1).
