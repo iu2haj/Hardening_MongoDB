@@ -10,6 +10,9 @@ book:
   subtitle: "A Practical Guide to Securing an Insurance and Pension Database — Woodgrove Insurance Case Study"
   author: "Marco Barbierato - Senior nTSE (MongoDB Premium Services EMEA)"
   date: "2026-11-30"
+  # Cover shown in the HTML sidebar and as the EPUB cover; the PDF uses cover.tex.
+  cover-image: images/cover.jpg
+  cover-image-alt: "Book cover: Hardening MongoDB Enterprise Security. Red Team vs. Blue Team Defense-in-Depth Strategies. Woodgrove Insurance Case Study. A glowing green shield containing a database and a padlock over a circuit-board background. Marco Barbierato."
   page-footer:
     center: "by Marco Barbierato"
   chapters:
@@ -62,11 +65,13 @@ format:
     toc: true
     number-sections: true
     colorlinks: true
+    include-before-body: cover.tex
     geometry:
       - top=25mm
       - bottom=25mm
       - left=25mm
       - right=25mm
   epub:
+    cover-image: images/cover.jpg
     toc: true
     number-sections: true
