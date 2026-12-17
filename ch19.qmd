@@ -1,5 +1,7 @@
 # Breach Outcomes: Theft, Ransom, and Denial {#sec-ch19}
 
+![](images/ch19.png){fig-alt="Infographic of four breach outcomes as coloured cards: data theft (77% of ransomware intrusions also steal data), ransom (49% pay, 54% restore, median one million dollars), denial (delete, wiper, DoS), and inference (secrets without plaintext). A green band maps Woodgrove controls to each: encryption, immutable WORM backups, cgroup limits and behavioural detection." fig-align="center" width="100%"}
+
 ::: {.callout-note title="Builds On"}
 This advanced topic integrates **Chapter 2** (@sec-ch02), in particular the STRIDE analysis in @sec-ch02-stride, the crypto-shredding and backup discussion of **Chapter 8** (@sec-ch08-shredding), the immutable-log store of @sec-ch13-worm, and the detection work of **Chapter 14** (@sec-ch14). STRIDE named the categories of harm; this chapter attaches numbers to them and asks what actually happens to an organization after the breach.
 :::

@@ -1,5 +1,7 @@
 # Post-Compromise: Abusing MongoDB Membership Authentication {#sec-ch17}
 
+![](images/ch17.png){fig-alt="Two-column comparison. Left (weaker, Keyfile): a static shared secret, identical on every node and never expiring, so one leak is cluster-wide and permanent. Right (stronger, X.509 member certificate): a per-host key with built-in expiry, revocable via CRL or OCSP and pinnable. A bottom strip shows the post-compromise path: read config, read the keyfile or member.pem, authenticate as __system, full cluster access." fig-align="center" width="100%"}
+
 ::: {.callout-note title="Builds On"}
 This advanced topic integrates **Chapter 3** (@sec-ch03), in particular the internal PKI in @sec-ch03-pki and encryption at rest in @sec-ch03-ear, and **Chapter 4** (@sec-ch04), in particular X.509 authentication in @sec-ch04-x509. Those chapters built the keyfile and the member certificates. This chapter shows, step by step, what an attacker who already holds a privileged account on the *host* can do with them — and why that shapes how you protect them.
 :::

@@ -1,5 +1,7 @@
 # Privileged Credentials in Modern Breaches {#sec-ch16}
 
+![](images/ch16.png){fig-alt="Two-column infographic. Left (Vulnerability): a stolen privileged credential, where 22% of breaches start, lets the attacker simply log in with no exploit and gain full reach into the database. Right (Hardening): MFA for humans via OIDC, X.509 certificates for machines, and least-privilege plus detection." fig-align="center" width="100%"}
+
 ::: {.callout-note title="Builds On"}
 This advanced topic integrates **Chapter 2** (@sec-ch02), in particular the threat-actor analysis in @sec-ch02-actors, and **Chapter 4** (@sec-ch04), in particular @sec-ch04-scram. Those chapters introduced *who* attacks the database and *how* authentication is meant to stop them. This chapter quantifies how often the attacker simply logs in with a valid privileged credential instead of breaking anything.
 :::

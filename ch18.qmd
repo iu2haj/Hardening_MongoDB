@@ -1,5 +1,7 @@
 # Patch Velocity: CVE Response and Organizational Size {#sec-ch18}
 
+![](images/ch18.png){fig-alt="Infographic on patch velocity. Left (the patch gap): only 26% of KEV-listed vulnerabilities were fully patched in 2025, with a 43-day median and 252-day average fix time. Right: the Woodgrove patch SLA, tiered from 48–72 hours for KEV down to 90 days for medium. A bottom line chart shows remediation time rising with organization size to a 56-day peak at 5,000–10,000 employees, then recovering." fig-align="center" width="100%"}
+
 ::: {.callout-note title="Builds On"}
 This advanced topic integrates **Chapter 2** (@sec-ch02), in particular the mitigation roadmap in @sec-ch02-roadmap, and the version and compatibility discussion of MongoDB 9.0 in @sec-ch01-platform. Those sections treated patching as a line item. This chapter asks the harder questions: how many organizations actually patch in time, and does an organization's size help or hurt?
 :::

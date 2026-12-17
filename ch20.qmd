@@ -1,5 +1,7 @@
 # Statistical Inference Against Encrypted Data {#sec-ch20}
 
+![](images/ch20.png){fig-alt="Two-column infographic. Left (Vulnerability): deterministic ciphertext plus frequency analysis against public data recovers encrypted values without the key, as in the Naveed-Kamara-Wright study that exposed health-record attributes. Right (Hardening): randomized encryption by default, deterministic encryption only for high-cardinality identifiers, and Queryable Encryption for ranges." fig-align="center" width="100%"}
+
 ::: {.callout-note title="Builds On"}
 This advanced topic integrates **Chapter 6** (@sec-ch06), in particular deterministic vs random encryption in @sec-ch06-modes and the frequency-analysis demonstration in @sec-ch06-verify, and the leakage comparison of **Chapter 7** (@sec-ch07-leakage). Those sections warned that deterministic encryption leaks. This chapter documents the published attacks that prove it, so the warning is understood as a measured risk, not a slogan.
 :::
