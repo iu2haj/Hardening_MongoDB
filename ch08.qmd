@@ -9,19 +9,7 @@ To protect sensitive onboarding data, Woodgrove Insurance implements asymmetric 
 - **Web Front-End / KYC Ingestion:** Holds *only* the RSA Public Key. It encrypts sensitive identity fields before storage. Even a total compromise of the web application server does not allow reading stored historical data.
 - **Back-Office Underwriting:** Holds the RSA Private Key inside a secure Hardware Security Module (HSM) or dedicated KMS service to perform authorized decryption.
 
-```text
-+-----------------------------------------------------------------------------------+
-|                        ASYMMETRIC ARCHITECTURE ISOLATION                          |
-+-----------------------------------------------------------------------------------+
-|                                                                                   |
-|  [ Web Front-End Portal ] --- Encrypts with RSA Public Key ---> [ MongoDB Storage]|
-|  (Cannot Decrypt Historical Data)                                      |          |
-|                                                                        |          |
-|  [ Back-Office Underwriter ] <--- Decrypts with RSA Private Key -------+          |
-|  (HSM / Secure KMS)                                                               |
-|                                                                                   |
-+-----------------------------------------------------------------------------------+
-```
+![](images/ch08-asym.png){fig-alt="Asymmetric architecture isolation: the web front-end encrypts with the RSA public key and writes to MongoDB storage but cannot decrypt; the back-office HSM holds the RSA private key and is the only party that can decrypt the stored ciphertext." fig-align="center" width="100%"}
 
 ::: {.callout-caution title="In the News: British Airways and the Compromised Front End (2018)"}
 In 2018, attackers modified a script on British Airways' payment pages, an attack attributed to the Magecart group. The altered script copied the card details customers typed and sent them to an attacker-controlled server. Hundreds of thousands of payment cards were affected, and the UK ICO fined the airline £20 million ([The Register](https://www.theregister.com/2020/10/16/british_airways_ico_fine_20m/)). A compromised front end can always see data as users type it. The asymmetric design in this chapter makes sure it can see *nothing else*: the portal never holds a key that decrypts previously stored records.

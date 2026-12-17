@@ -6,20 +6,7 @@
 
 Client-Side Field Level Encryption (CSFLE) provides a zero-trust cryptographic model: sensitive attributes are encrypted on the client application side before being transmitted across the wire. The database engine and DBAs see only opaque `BinData(6)` payloads.
 
-```text
-+-----------------------------------------------------------------------------------+
-|                            CSFLE ARCHITECTURE FLOW                                |
-+-----------------------------------------------------------------------------------+
-|                                                                                   |
-|  [ Python App (PyMongo) ] --( Plaintext Data )--> [ crypt_shared / pymongocrypt ] |
-|                                                                  |                |
-|                                                       Encrypts with DEK           |
-|                                                                  v                |
-|  [ MongoDB Database Engine ] <--( BinData Subtype 6 )------------+                |
-|  (Only sees Ciphertext)                                                           |
-|                                                                                   |
-+-----------------------------------------------------------------------------------+
-```
+![](images/ch06-csfle.png){fig-alt="CSFLE architecture flow: the Python app (PyMongo) sends plaintext to the crypt_shared / pymongocrypt library, which encrypts it with a DEK; the MongoDB engine stores only BinData subtype 6 ciphertext and never sees plaintext." fig-align="center" width="100%"}
 
 Envelope encryption uses a two-tier hierarchy:
 

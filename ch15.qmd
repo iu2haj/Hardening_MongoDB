@@ -4,18 +4,7 @@
 
 ## Attack Scenario (Kill Chain) {#sec-ch15-killchain}
 
-```text
-+-----------------------------------------------------------------------------------+
-|                            SIMULATED ATTACK KILL CHAIN                            |
-+-----------------------------------------------------------------------------------+
-|                                                                                   |
-|  [ 1. Network Recon ] -> [ 2. Port Scan ] -> [ 3. Compromise App ]                |
-|                                                      |                            |
-|                                                      v                            |
-|  [ 6. Data Exfiltration ] <- [ 5. Dump Files ] <- [ 4. DB Access ]                |
-|                                                                                   |
-+-----------------------------------------------------------------------------------+
-```
+![](images/ch15-killchain.png){fig-alt="Simulated attack kill chain in six steps: 1 network recon, 2 port scan, 3 compromise app, then a foothold leads down to 4 DB access, 5 dump files, 6 data exfiltration." fig-align="center" width="100%"}
 
 | Phase | Red Team Attack Vector | Blue Team Defense Mechanism | Simulation Outcome |
 | :--- | :--- | :--- | :--- |

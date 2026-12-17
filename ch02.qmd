@@ -19,18 +19,7 @@
 @sec-ch16 quantifies how often these actors succeed by simply logging in with a stolen *privileged* credential rather than exploiting a flaw, and what the breach statistics mean for the authentication choices in @sec-ch04. See @sec-ch16-data.
 :::
 
-```text
-+-----------------------------------------------------------------------------------+
-|                                 ATTACK SURFACES                                   |
-+---------------------------+--------------------------+----------------------------+
-| Threat Actor              | Primary Vector           | Target Domain              |
-+---------------------------+--------------------------+----------------------------+
-| 1. Insider Threat         | Direct SSH / Root DB     | Raw .wt Files / RAM Cache  |
-| 2. Microservice Compromise| SSRF / RCE on KYC Portal | Plaintext Driver Connection|
-| 3. Infrastructure Thief   | Network Sniffing / MitM  | Unencrypted TCP Port 27017 |
-| 4. Application Attacker   | BSON Injection / NoSQL   | Application API Endpoints  |
-+---------------------------+--------------------------+----------------------------+
-```
+![](images/ch02-surfaces.png){fig-alt="Table of four attack surfaces: 1 Insider Threat via direct SSH or root DB access, targeting raw .wt files and RAM cache; 2 Microservice Compromise via SSRF or RCE on the KYC portal, targeting the plaintext driver connection; 3 Infrastructure Thief via network sniffing or MitM, targeting unencrypted TCP port 27017; 4 Application Attacker via BSON injection or NoSQL, targeting application API endpoints." fig-align="center" width="100%"}
 
 ::: {.callout-note title="MongoDB Atlas Equivalent"}
 In cloud environments, threat actors exploit exposed management interfaces, over-privileged API keys, or overly broad network access lists (`0.0.0.0/0`) combined with excessive permissions granted to default `atlasAdmin` database users.
