@@ -1,0 +1,52 @@
+# Statistical Inference Against Encrypted Data {#sec-ch20}
+
+::: {.callout-note title="Builds On"}
+This advanced topic integrates **Chapter 6** (@sec-ch06), in particular deterministic vs random encryption in @sec-ch06-modes and the frequency-analysis demonstration in @sec-ch06-verify, and the leakage comparison of **Chapter 7** (@sec-ch07-leakage). Those sections warned that deterministic encryption leaks. This chapter documents the published attacks that prove it, so the warning is understood as a measured risk, not a slogan.
+:::
+
+Encryption protects the *content* of a value. It does not automatically protect everything an attacker can learn *about* that value — how often it repeats, how it orders relative to others, how large it is, or when it is accessed. When those side-signals correlate with public information, an attacker can recover secrets without ever decrypting a single byte. This is **inference**, the fourth breach outcome of @sec-ch19, and it is the reason @sec-ch06-modes insists that deterministic encryption be the exception, not the default.
+
+## Why Ciphertext Can Still Leak {#sec-ch20-why}
+
+Three properties of an encryption scheme determine how much it leaks even when the key is secure:
+
+| Property preserved by the ciphertext | What it leaks | MongoDB relevance |
+| :--- | :--- | :--- |
+| **Equality** (deterministic encryption) | Which records share a value; the *frequency* of each value | CSFLE deterministic fields (@sec-ch06-modes) |
+| **Order** (order-preserving encryption) | The sort order, hence approximate magnitude | *Not* used by CSFLE/QE — but the classic attack target |
+| **Access pattern / volume** | Which records a query touches, and how many | Any searchable scheme, including QE (@sec-ch07) |
+
+The central insight: the more an encrypted field lets the server *do* (match it, sort it, range-query it), the more it leaks. Security and queryability trade off against each other, and the job of the designer is to spend the leakage budget deliberately.
+
+## The Property-Preserving Encryption Attacks {#sec-ch20-ppe}
+
+The definitive public demonstration is Naveed, Kamara and Wright, *"Inference Attacks on Property-Preserving Encrypted Databases,"* ACM CCS 2015 ([paper record](https://seclab.illinois.edu/inference-attacks-on-property-preserving-encrypted-databases); [Microsoft Research page](https://www.microsoft.com/en-us/research/publication/inference-attacks-property-preserving-encrypted-databases/)). The authors attacked databases encrypted in the style of CryptDB — using deterministic (DET) and order-preserving (OPE) encryption — holding real electronic health records, armed only with the encrypted columns and a public reference dataset.
+
+Their results are the reason this chapter exists:
+
+- Using order-preserving encryption, they recovered attributes such as **age and disease severity for more than 80% of patient records across 95% of the hospitals** studied.
+- Using deterministic encryption, they recovered lower-entropy attributes such as **sex and race by frequency analysis** — matching the frequency of each ciphertext to the known frequency of each value in the public reference data.
+
+The mechanism is exactly the frequency attack demonstrated hands-on in @sec-ch06-verify, scaled up with an auxiliary dataset. If "F" appears in 51% of encrypted `sex` values and the public census says 51% of the population is female, the ciphertext for "F" is identified — no key required. For a field like `sex`, `smoker`, `blood_type` or a two-digit ICD-10 category, the number of distinct values is so small that frequency alone is often decisive.
+
+::: {.callout-important title="The direct lesson for CSFLE"}
+MongoDB CSFLE deterministic encryption (@sec-ch06-modes) is, by design, vulnerable to exactly this class of attack, because determinism is what makes equality queries possible. The Naveed–Kamara–Wright result is the empirical proof behind the rule in @sec-ch06: use deterministic encryption *only* for high-cardinality fields you must match on exactly (an opaque `tax_id`), and **never** for low-cardinality attributes (`sex`, `smoker`, `blood_type`, coarse `age`). Those belong in randomized encryption, or — if they must be queried — in Queryable Encryption (@sec-ch07), whose randomized design does not expose a stable per-value ciphertext to count.
+:::
+
+## Traffic and Access-Pattern Inference {#sec-ch20-traffic}
+
+Even a perfectly randomized field can leak through *how it is used*. Two families of attack reach secrets without touching the stored ciphertext at all:
+
+- **Access-pattern / volume leakage.** If the attacker can watch which encrypted documents a query returns, or merely *how many*, repeated observation plus public statistics can reconstruct the query and the data. This is the "leakage-abuse" literature against searchable encryption, and it is why Queryable Encryption is engineered to minimize — though, like all practical searchable encryption, not entirely eliminate — such leakage. The honest framing for @sec-ch07-leakage is that QE dramatically *reduces* the leakage of deterministic CSFLE, not that it reaches zero.
+- **Traffic analysis.** Packet sizes and timing on an otherwise TLS-encrypted channel can reveal content. Published research recovers streamed video titles from encrypted DASH traffic with very high accuracy, fingerprints mobile apps from their traffic shape, and — in 2025 work — reconstructs tokens from the packet pattern of streamed LLM responses ([ENISA, *Encrypted Traffic Analysis*](https://www.enisa.europa.eu/sites/default/files/publications/ENISA%20Report%20-%20Encrypted%20Traffic%20Analysis.pdf)). The mTLS of @sec-ch03 stops an attacker from reading the payload; it does not hide that a query happened or how big the answer was.
+
+## Design Rules for Woodgrove {#sec-ch20-woodgrove}
+
+The inference literature turns the encryption-mode choices of Chapters 6 and 7 into hard rules:
+
+1. **Randomized by default.** Every sensitive field is randomized unless there is a specific, documented need to query it. This is the single rule that defeats the Naveed–Kamara–Wright frequency attack outright.
+2. **Deterministic only for high-cardinality equality.** Reserve deterministic CSFLE for near-unique identifiers (`tax_id`, policy number). The larger the value space, the less a frequency count reveals.
+3. **No order-preserving encryption.** Woodgrove never uses OPE for ranges. Encrypted range queries on income and BMI go through Queryable Encryption (@sec-ch07-lab), which was built precisely to avoid the OPE leakage that exposed 80% of the records in the study above.
+4. **Treat access patterns as sensitive.** Combine least-privilege RBAC (@sec-ch05) so few identities can run broad queries, with the behavioural detection of @sec-ch14 so that the *volume* of access — the very signal inference attacks depend on — is itself monitored and rate-limited.
+
+The uncomfortable summary is that encryption is necessary but not sufficient: a field can be encrypted and still betray its value through repetition, order, volume or timing. Spending the leakage budget consciously — which is what the mode choices in @sec-ch06-modes and @sec-ch07-leakage really are — is the difference between encryption that protects and encryption that only appears to.

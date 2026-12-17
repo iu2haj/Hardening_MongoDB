@@ -11,8 +11,12 @@
 | **CA** | Certificate Authority |
 | **CDE** | Cardholder Data Environment (PCI DSS) |
 | **CMK** | Customer Master Key |
+| **CRL** | Certificate Revocation List |
 | **CSFLE** | Client-Side Field Level Encryption |
+| **CVE** | Common Vulnerabilities and Exposures |
+| **CVSS** | Common Vulnerability Scoring System |
 | **DBA** | Database Administrator |
+| **DBIR** | Data Breach Investigations Report (Verizon) |
 | **DEK** | Data Encryption Key |
 | **DN** | Distinguished Name |
 | **DORA** | Digital Operational Resilience Act (Regulation (EU) 2022/2554) |
@@ -27,20 +31,26 @@
 | **IDD** | Insurance Distribution Directive |
 | **IdP** | Identity Provider |
 | **JWT** | JSON Web Token |
+| **KEV** | Known Exploited Vulnerabilities (CISA catalog) |
 | **KMIP** | Key Management Interoperability Protocol |
 | **KMS** | Key Management Service |
 | **KYC** | Know Your Customer |
 | **mTLS** | Mutual Transport Layer Security |
+| **OCSP** | Online Certificate Status Protocol |
 | **OIDC** | OpenID Connect |
+| **OPE** | Order-Preserving Encryption |
 | **PAM** | Pluggable Authentication Modules |
 | **PAN** | Primary Account Number (payment card number) |
 | **PCI DSS** | Payment Card Industry Data Security Standard (v4.0.1) |
 | **PHI / PII** | Protected Health Information / Personally Identifiable Information |
+| **PKI** | Public Key Infrastructure |
 | **PoLP** | Principle of Least Privilege |
+| **PPE** | Property-Preserving Encryption |
 | **PSD2** | Revised Payment Services Directive (Directive (EU) 2015/2366) |
 | **QE** | Queryable Encryption |
 | **QSA** | Qualified Security Assessor (PCI DSS) |
 | **RBAC** | Role-Based Access Control |
+| **RCE** | Remote Code Execution |
 | **RSA-OAEP** | RSA Optimal Asymmetric Encryption Padding |
 | **SAD** | Sensitive Authentication Data (PCI DSS) |
 | **SAN** | Subject Alternative Name |
@@ -49,6 +59,7 @@
 | **SDD** | SEPA Direct Debit |
 | **SEPA** | Single Euro Payments Area |
 | **SIEM** | Security Information and Event Management |
+| **SLA** | Service-Level Agreement |
 | **SOC** | Security Operations Center |
 | **STRIDE** | Spoofing, Tampering, Repudiation, Information Disclosure, DoS, Elevation of Privilege |
 | **TLS** | Transport Layer Security |

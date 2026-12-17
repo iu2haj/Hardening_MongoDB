@@ -167,6 +167,10 @@ Enter the following code on that page: WDJB-MJHT
 
 ## Solution 2: X.509 Authentication for Python Microservices {#sec-ch04-x509}
 
+::: {.callout-note title="Advanced Topic: Abusing MongoDB Membership Authentication"}
+@sec-ch17 shows, step by step, how an attacker who already holds the host replays a stolen keyfile or X.509 member key to authenticate as `__system`, compares the two mechanisms (@sec-ch17-compare), and lists further hardening (@sec-ch17-hardening).
+:::
+
 > **Scope:** PKI workstation, once per service certificate.
 >
 > **Gap addressed:** Prevents a subtle misconfiguration: a user created with the DN in the wrong order can never authenticate, which tempts teams to fall back to passwords.

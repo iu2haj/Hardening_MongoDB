@@ -15,6 +15,10 @@
 
 ## The Four Threat Actors {#sec-ch02-actors}
 
+::: {.callout-note title="Advanced Topic: Privileged Credentials in Modern Breaches"}
+@sec-ch16 quantifies how often these actors succeed by simply logging in with a stolen *privileged* credential rather than exploiting a flaw, and what the breach statistics mean for the authentication choices in @sec-ch04. See @sec-ch16-data.
+:::
+
 ```text
 +-----------------------------------------------------------------------------------+
 |                                 ATTACK SURFACES                                   |
@@ -182,5 +186,9 @@ In 2021, SonarSource researchers disclosed two NoSQL injection flaws in the Rock
 :::
 
 ## Mitigation Roadmap {#sec-ch02-roadmap}
+
+::: {.callout-note title="Advanced Topic: Patch Velocity and Organizational Size"}
+@sec-ch18 puts numbers on how few organizations patch in time (@sec-ch18-proactive) and shows why mid-to-large organizations like Woodgrove are often the slowest to remediate (@sec-ch18-size), with a risk-tiered patch SLA.
+:::
 
 To systematically mitigate these vectors, subsequent chapters establish defense in depth across network encryption (Ch. 3), strong identity (Ch. 4, 5), application-layer cryptography (Ch. 6, 7, 8), structural obfuscation (Ch. 9, 10), and proactive security telemetry (Ch. 13, 14).

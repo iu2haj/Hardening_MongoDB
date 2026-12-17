@@ -1,5 +1,6 @@
 # Analytical Index {.unnumbered}
 
+- **Advanced Topics (Part VII):** @sec-ch16, @sec-ch17, @sec-ch18, @sec-ch19, @sec-ch20, @sec-ch21
 - **AES256-GCM:** @sec-ch03-ear, @sec-ch08-sep, @sec-ch08-lab, @sec-ch11-overhead
 - **Anonymization (DB, Collection, Field Names):** @sec-ch09, @sec-ch10
 - **Asymmetric Encryption (Hybrid RSA-OAEP):** @sec-ch08, @sec-ch11-overhead, @sec-ch12-matrix
@@ -7,15 +8,20 @@
 - **Benchmarking & Performance:** @sec-ch11, @sec-ch12
 - **BSON / BinData / Decimal128:** @sec-ch01-internals, @sec-ch01-python, @sec-ch06-arch, @sec-ch10-benefits
 - **Change Streams:** @sec-ch01-internals, @sec-ch14
+- **Credential Abuse & Privileged Access:** @sec-ch16, @sec-ch16-data, @sec-ch02-actors, @sec-ch04-scram
 - **Crypto-Shredding (GDPR Art. 17):** @sec-ch01-gdpr, @sec-ch08-shredding, @sec-ch08-shred-lab
-- **CSFLE (Deterministic / Random):** @sec-ch06, @sec-ch11-overhead, @sec-ch12-pool, @sec-ch12-matrix
+- **CSFLE (Deterministic / Random):** @sec-ch06, @sec-ch06-modes, @sec-ch11-overhead, @sec-ch12-pool, @sec-ch12-matrix
+- **CVE Patching & Patch Velocity:** @sec-ch18, @sec-ch18-proactive, @sec-ch18-size, @sec-ch02-roadmap, @sec-ch01-platform
 - **Encryption at Rest (WiredTiger / KMIP / BYOK):** @sec-ch03-ear, @sec-ch03-verify, @sec-ch15
 - **GDPR (Arts. 4, 5, 9, 17, 22, 25, 32-35, 83):** @sec-ch01-gdpr, @sec-ch01-traceability, @sec-ch02-stride, @sec-ch13-filter
 - **GDPR Art. 9 (Health Data):** @sec-ch01-gdpr, @sec-ch01-modeling, @sec-ch05-matrix, @sec-ch06-arch, @sec-ch13-filter, @sec-ch14-rules
-- **Incident Case Studies (In the News):** @sec-ch02-lab1, @sec-ch02-lab2, @sec-ch03-transit, @sec-ch03-ear, @sec-ch04-scram, @sec-ch05-matrix, @sec-ch06-arch, @sec-ch07-arch, @sec-ch08-sep, @sec-ch08-shredding, @sec-ch09-obscurity, @sec-ch13-filter, @sec-ch14-rules
+- **Host Hardening (cgroup v2, systemd, Ubuntu 24.04+):** @sec-ch21, @sec-ch21-owner, @sec-ch21-cgroup, @sec-ch21-sandbox, @sec-ch03-transit
+- **Incident Case Studies (In the News):** @sec-ch02-lab1, @sec-ch02-lab2, @sec-ch03-transit, @sec-ch03-ear, @sec-ch04-scram, @sec-ch05-matrix, @sec-ch06-arch, @sec-ch07-arch, @sec-ch08-sep, @sec-ch08-shredding, @sec-ch09-obscurity, @sec-ch13-filter, @sec-ch14-rules, @sec-ch16-data, @sec-ch18-proactive, @sec-ch19-ransom
+- **Inference Attacks (Property-Preserving Encryption):** @sec-ch20, @sec-ch20-ppe, @sec-ch20-traffic, @sec-ch06-modes, @sec-ch06-verify, @sec-ch07-leakage
+- **Keyfile vs X.509 Membership Authentication:** @sec-ch17, @sec-ch17-keyfile, @sec-ch17-x509, @sec-ch17-compare, @sec-ch03-pki, @sec-ch04-x509
 - **KYC (Know Your Customer):** @sec-ch01-modeling, @sec-ch02-lab2, @sec-ch05-matrix
 - **MongoDB Atlas (Cloud Equivalents):** @sec-ch01-lab, @sec-ch02-actors, @sec-ch03-ear, @sec-ch04-ldap, @sec-ch05-views, @sec-ch06-verify, @sec-ch07-leakage, @sec-ch09-mapper, @sec-ch12-matrix, @sec-ch13-worm
-- **mTLS & OpenSSL PKI:** @sec-ch03, @sec-ch15-killchain
+- **mTLS & OpenSSL PKI:** @sec-ch03, @sec-ch17-x509, @sec-ch17-hardening, @sec-ch15-killchain
 - **MongoDB Enterprise Server 9.0 (Versions & Compatibility):** @sec-ch01-platform, @sec-ch04-ldap, @sec-ch13-filter
 - **DORA:** @sec-ch01-psd2-sepa, @sec-ch02-stride
 - **NoSQL Injection:** @sec-ch02-lab2
@@ -23,8 +29,9 @@
 - **PCI DSS v4.0.1:** @sec-ch01-pci, @sec-ch01-traceability, @sec-ch13-filter, @sec-ch15-checklist
 - **PSD2 & SEPA (SDD Mandates, Verification of Payee):** @sec-ch01-psd2-sepa, @sec-ch02-stride, @sec-ch14-rules
 - **Pydantic v2:** @sec-ch01-python, @sec-ch02-lab2, @sec-ch10-pydantic
-- **Queryable Encryption (QE Equality & Range):** @sec-ch07, @sec-ch11-overhead, @sec-ch12-qe, @sec-ch12-matrix
+- **Queryable Encryption (QE Equality & Range):** @sec-ch07, @sec-ch07-leakage, @sec-ch11-overhead, @sec-ch12-qe, @sec-ch12-matrix, @sec-ch20-traffic
+- **Ransomware & Breach Outcomes:** @sec-ch19, @sec-ch19-theft, @sec-ch19-ransom, @sec-ch19-dos, @sec-ch08-shredding, @sec-ch13-worm, @sec-ch14
 - **RBAC & Read-Only Views:** @sec-ch05, @sec-ch14-identity, @sec-ch15-killchain
 - **Schema Inference:** @sec-ch10-inference
 - **STRIDE Threat Modeling:** @sec-ch02-stride, @sec-ch02-actors
-- **X.509 Authentication:** @sec-ch04-bootstrap, @sec-ch04-x509, @sec-ch04-lab, @sec-ch05-roles, @sec-ch05-lab
+- **X.509 Authentication:** @sec-ch04-bootstrap, @sec-ch04-x509, @sec-ch04-lab, @sec-ch05-roles, @sec-ch05-lab, @sec-ch17, @sec-ch17-x509

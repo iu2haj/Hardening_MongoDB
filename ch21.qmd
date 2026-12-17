@@ -1,0 +1,189 @@
+# Linux Host Hardening: Ownership and cgroups on Ubuntu 24.04+ {#sec-ch21}
+
+::: {.callout-note title="Builds On"}
+This advanced topic integrates **Chapter 3** (@sec-ch03), in particular the network and data-in-transit hardening of @sec-ch03-transit and encryption at rest in @sec-ch03-ear, and closes the loop on **Chapter 17** (@sec-ch17), where an attacker who held the host defeated the database's own cryptography. Chapter 3 hardened MongoDB; this chapter hardens the Ubuntu host *underneath* it, so that a compromise of one service does not become a compromise of the database files.
+:::
+
+Every database control in this book runs on top of an operating system. @sec-ch17 showed the consequence starkly: an attacker with `root` — or even just read access to the `mongod` service account's files — reads the keyfile or member key and defeats encryption at rest, RBAC and membership authentication in one step. Host hardening is therefore not an optional extra; it is the foundation the database controls stand on. This chapter uses two complementary Linux mechanisms: **ownership** (who can touch the files) and **cgroups** (how much a process can consume), with the systemd sandboxing that ties them together on Ubuntu 24.04 LTS and later.
+
+::: {.callout-note title="Why Ubuntu 24.04+ specifically"}
+Ubuntu 24.04 LTS ships **cgroup v2** (the unified hierarchy) as the only hierarchy, with systemd as the cgroup manager. The resource and sandboxing directives below are cgroup-v2 native. On older hosts still running the v1/hybrid hierarchy some directives behave differently or are ignored, so verify the hierarchy first (@sec-ch21-cgroup).
+:::
+
+## Ownership, Permissions, and a Dedicated Service Account {#sec-ch21-owner}
+
+> **Scope:** Database host, run once as `root` at provisioning time, then audited on every deploy.
+>
+> **Gap addressed:** Stops a compromise of *any other* process on the host — a web server, a log shipper, a cron job — from reading MongoDB's data files, keyfile or TLS private keys. Directly raises the bar on Step 2 of both attacks in @sec-ch17.
+
+The MongoDB packages already run `mongod` as an unprivileged `mongodb` system account. The hardening is to make that account's files unreadable to anyone else and to give the account no way to be used interactively.
+
+```bash
+# 1. The service account must have no shell and no login.
+usermod -s /usr/sbin/nologin mongodb
+passwd -l mongodb                      # lock the password
+
+# 2. Data directory: owned by the service account, no access for 'others'.
+chown -R mongodb:mongodb /var/lib/mongodb
+chmod 0750 /var/lib/mongodb            # rwxr-x---
+
+# 3. Secrets: readable ONLY by the service account.
+install -o mongodb -g mongodb -m 0400 /etc/mongodb/keyfile     /etc/mongodb/keyfile
+install -o mongodb -g mongodb -m 0400 /etc/mongodb/member.pem  /etc/mongodb/member.pem
+chmod 0400 /etc/mongodb/*.key /etc/mongodb/*.pem
+
+# 4. Config: root owns it, service account may read it, nobody else.
+chown root:mongodb /etc/mongod.conf
+chmod 0640 /etc/mongod.conf
+```
+
+Expected output (verification with `ls`):
+
+```text
+# ls -l /etc/mongodb/
+-r-------- 1 mongodb mongodb   96 Jun  1 10:00 keyfile
+-r-------- 1 mongodb mongodb 3243 Jun  1 10:00 member.pem
+# ls -ld /var/lib/mongodb
+drwxr-x--- 1 mongodb mongodb 4096 Jun  1 10:00 /var/lib/mongodb
+```
+
+The `0400 mongodb:mongodb` on the keyfile and member key is the critical line: a second service running as its own account, or a low-privilege attacker who lands on the host, cannot read them. Only `mongod` itself and `root` can — which is exactly the threat boundary @sec-ch17 depends on.
+
+## Resource Isolation with cgroup v2 and systemd {#sec-ch21-cgroup}
+
+> **Scope:** Database host, applied as a systemd drop-in and reloaded. Takes effect on the next service restart.
+>
+> **Gap addressed:** Contains the resource-exhaustion denial-of-service outcome of @sec-ch19-dos. A hostile client or runaway query can no longer consume all host memory or CPU and take neighbours — or the host — down with it.
+
+First confirm the host is on the unified hierarchy:
+
+```bash
+# cgroup v2 mounts the unified hierarchy here; the file exists only on v2.
+stat -fc %T /sys/fs/cgroup            # expect: cgroup2fs
+test -f /sys/fs/cgroup/cgroup.controllers && echo "cgroup v2 active"
+```
+
+Expected output:
+
+```text
+cgroup2fs
+cgroup v2 active
+```
+
+Apply resource limits through a drop-in so package upgrades do not overwrite them:
+
+```bash
+mkdir -p /etc/systemd/system/mongod.service.d
+cat > /etc/systemd/system/mongod.service.d/10-resources.conf <<'UNIT'
+[Service]
+# --- cgroup v2 resource limits ---
+# Hard memory ceiling: mongod is OOM-killed rather than taking down the host.
+# Size this ABOVE the WiredTiger cache + connection overhead for your workload.
+MemoryMax=12G
+# Soft limit: reclaim pressure begins here, before the hard ceiling.
+MemoryHigh=10G
+# CPU ceiling: 400% = 4 full cores on this host.
+CPUQuota=400%
+# Cap the number of threads/processes the service may spawn.
+TasksMax=4096
+# Fair-share weight for disk I/O under contention (1-10000).
+IOWeight=500
+UNIT
+
+systemctl daemon-reload
+systemctl restart mongod
+```
+
+Expected output (verification):
+
+```text
+# systemctl show mongod -p MemoryMax -p CPUQuotaPerSecUSec -p TasksMax
+MemoryMax=12884901888
+CPUQuotaPerSecUSec=4s
+TasksMax=4096
+```
+
+`MemoryMax` is the load-bearing limit: with it set, a memory-exhaustion attack ends in a contained restart of `mongod` alone, not a dead host. Size it deliberately — too low and WiredTiger thrashes; the value must sit above the configured cache plus connection overhead.
+
+## systemd Sandboxing Directives {#sec-ch21-sandbox}
+
+> **Scope:** Database host, same drop-in mechanism. Each directive narrows what a *compromised `mongod`* can reach — the RCE-level attacker who has `mongod` privileges but not yet `root`.
+>
+> **Gap addressed:** Shrinks the blast radius between "attacker runs code as `mongod`" and "attacker owns the host." This is the layer that keeps the @sec-ch17 attacker from trivially escalating.
+
+```bash
+cat > /etc/systemd/system/mongod.service.d/20-sandbox.conf <<'UNIT'
+[Service]
+# Filesystem: everything read-only except the paths mongod must write.
+ProtectSystem=strict
+ReadWritePaths=/var/lib/mongodb /var/log/mongodb
+ProtectHome=true
+PrivateTmp=true
+# Privilege: never gain new privileges, drop all capabilities.
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+# Kernel and process surface.
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectProc=invisible
+RestrictNamespaces=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+# Network: only the address families a database needs.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+# System calls: allow only the service-manager baseline.
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+UMask=0077
+UNIT
+
+systemctl daemon-reload
+systemctl restart mongod
+systemctl is-active mongod
+```
+
+Expected output:
+
+```text
+active
+```
+
+`MemoryDenyWriteExecute=true` and `SystemCallFilter=@system-service` together block the most common in-memory exploitation techniques; `ProtectSystem=strict` with a narrow `ReadWritePaths` means a compromised `mongod` cannot write anywhere except its own data and logs — it cannot, for instance, drop a backdoor in `/etc` or a cron job. Note the honest limit: none of this stops an attacker who is *already `root`*. It stops the far more common case of code execution *as the service*, keeping the @sec-ch17 escalation from being free.
+
+## Blue Team Verification {#sec-ch21-verify}
+
+> **Scope:** Database host, run after applying the drop-ins and on a schedule thereafter.
+>
+> **Gap addressed:** Proves the hardening is actually in force — a control that is configured but silently ineffective (the lesson of @sec-ch03-transit's expired-certificate story) is no control at all.
+
+systemd ships a scoring tool that audits exactly these directives:
+
+```bash
+# Overall exposure score: lower is better. Lists every unset protection.
+systemd-analyze security mongod
+
+# Confirm the service really is confined to its own cgroup and limits.
+systemctl status mongod | grep -E 'CGroup|Memory|Tasks'
+systemd-cgls /system.slice/mongod.service
+```
+
+Expected output (abbreviated):
+
+```text
+→ Overall exposure level for mongod.service: 2.6 OK 🙂
+  ...
+  NoNewPrivileges=                        ✓
+  PrivateTmp=                             ✓
+  ProtectSystem=strict                    ✓
+  RestrictAddressFamilies=                ✓
+```
+
+Re-run `systemd-analyze security mongod` after every package upgrade: an upgrade can ship a new unit file that resets the baseline, and the drop-ins must still be winning. Combined with the file-permission audit of @sec-ch21-owner, this gives a two-line, repeatable check that the host beneath the database is as hardened as the database itself.
+
+::: {.callout-note title="MongoDB Atlas Equivalent"}
+On Atlas there is no host to harden — the service account, cgroup limits, and systemd sandboxing are the platform's responsibility, managed and audited by MongoDB. This is the clearest illustration of the shared-responsibility line: self-managed Enterprise gives Woodgrove full control of the host *and* full ownership of hardening it; Atlas removes the host from the customer's threat model entirely. Either way, the attack in @sec-ch17 — host access defeating database cryptography — is the reason the host layer cannot be ignored.
+:::

@@ -29,6 +29,10 @@ In 2018, attackers modified a script on British Airways' payment pages, an attac
 
 ## Right to Erasure (GDPR Art. 17) and Crypto-Shredding {#sec-ch08-shredding}
 
+::: {.callout-note title="Advanced Topic: Breach Outcomes — Theft, Ransom, and Denial"}
+@sec-ch19 quantifies how often breaches end in data theft, ransom or destruction, why reliance on backups is falling (@sec-ch19-ransom), and where crypto-shredding readiness sits in the broader outcome taxonomy.
+:::
+
 Under GDPR Art. 17(1), personal data must be erased "without undue delay" when a data subject withdraws consent, objects, or the data is no longer necessary. The obligation is not absolute. Art. 17(3)(b) exempts data that Woodgrove must retain to comply with a legal obligation, such as contract records required by insurance law or customer due-diligence files required by anti-money-laundering rules. A typical request from a former policyholder therefore produces a split outcome. The health questionnaire, BMI history and marketing preferences are erased immediately. The contract skeleton and the KYC file are retained, under restricted access, until their statutory retention period ends, and are erased then.
 
 This split drives the key design: each customer gets **separate DEKs for erasable and retained data**, so that one can be destroyed without touching the other. In systems using append-only or immutable Write Once Read Many (WORM) backup snapshots, modifying or deleting individual document records within historic compressed backups is technically infeasible.

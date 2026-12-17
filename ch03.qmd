@@ -4,6 +4,10 @@
 
 ## Network Hardening and Data in Transit {#sec-ch03-transit}
 
+::: {.callout-note title="Advanced Topic: Linux Host Hardening (Ubuntu 24.04+)"}
+Network hardening protects data in transit; the host *beneath* MongoDB must be hardened too. @sec-ch21 adds ownership, cgroup v2 resource limits and systemd sandboxing so that compromising another service does not expose the database files or keys.
+:::
+
 Unencrypted database traffic allows local attackers or compromised container sidecars to intercept cleartext BSON frames containing PII and PHI.
 
 **Red Team Verification (Traffic Sniffing):**

@@ -45,6 +45,14 @@ book:
         - ch13.qmd
         - ch14.qmd
         - ch15.qmd
+    - part: "Part VII — Advanced Topics"
+      chapters:
+        - ch16.qmd
+        - ch17.qmd
+        - ch18.qmd
+        - ch19.qmd
+        - ch20.qmd
+        - ch21.qmd
   appendices:
     - analytical-index.qmd
 

@@ -1,0 +1,61 @@
+# Patch Velocity: CVE Response and Organizational Size {#sec-ch18}
+
+::: {.callout-note title="Builds On"}
+This advanced topic integrates **Chapter 2** (@sec-ch02), in particular the mitigation roadmap in @sec-ch02-roadmap, and the version and compatibility discussion of MongoDB 9.0 in @sec-ch01-platform. Those sections treated patching as a line item. This chapter asks the harder questions: how many organizations actually patch in time, and does an organization's size help or hurt?
+:::
+
+Vulnerability exploitation was the initial access vector in **about 20% of breaches** in the [Verizon 2025 DBIR](https://www.verizon.com/business/resources/reports/2025-dbir-data-breach-investigations-report.pdf), nearly level with stolen credentials (@sec-ch16) and rising fast. A control that is technically available but applied too slowly is, from the attacker's point of view, not a control at all. Two questions decide whether patching is real protection or paperwork.
+
+## How Many Organizations Patch Proactively {#sec-ch18-proactive}
+
+The honest answer is: far fewer than vendors' marketing implies, and not fast enough for the vulnerabilities that matter most.
+
+The most telling figure concerns the vulnerabilities **known to be under active attack** — CISA's Known Exploited Vulnerabilities (KEV) list, the subset where speed is not optional:
+
+- Only **26%** of actively-exploited KEV-listed vulnerabilities were **fully remediated** during 2025, *down* from 38% the year before, and the median time to fully patch one rose to **43 days** (from 32) — [Verizon 2026 DBIR](https://www.verizon.com/business/resources/Td15/reports/2026-dbir-data-breach-investigations-report.pdf).
+- Even the best-resourced organizations fully remediate only **30–40%** of these in the first week.
+
+For the broader population of vulnerabilities, the picture is slower still:
+
+| Measure | Figure | Source |
+| :--- | :--- | :--- |
+| Mean time to remediate high/critical application & API flaws | **~55 days** | [Edgescan 2025](https://www.edgescan.com/) |
+| Average overall fix time (up 47% since 2020) | **252 days** | [Veracode 2025 State of Software Security](https://www.veracode.com/) |
+| Share of an organization's open vulnerabilities closed in a typical month | **~10%** | Kenna/Cyentia research |
+
+A frequently-quoted counterpoint is an [Adaptiva survey](https://www.adaptiva.com/) in which **59%** of organizations claim to deploy patches within six days. Treat it with caution: it is self-reported and vendor-collected, and it measures *patch deployment* on selected systems rather than *full remediation* across the estate. The scan-based figures above, which measure what is actually still exploitable, are the more sobering and more reliable guide.
+
+**Synthesis.** A realistic reading of the evidence is that a *minority* of organizations patch even actively-exploited vulnerabilities within the 30 days that is a common policy target, and that for ordinary CVEs the typical estate carries a months-long backlog. Proactive patching — closing a flaw before it is weaponised — is the exception, not the norm.
+
+::: {.callout-caution title="In the News: Equifax and CVE-2017-5638 (2017)"}
+The 2017 Equifax breach began with a single unpatched Apache Struts flaw, CVE-2017-5638. A patch had been available for **more than two months** before the intrusion; the organization's patch process failed to apply it to an internet-facing system. 147 million records followed. The lesson for @sec-ch02-roadmap is that a mitigation that exists on paper but is not *applied within the exploit window* provides no protection at all.
+:::
+
+## Patch Velocity and Organizational Size {#sec-ch18-size}
+
+Intuition says large enterprises, with dedicated security teams, should patch fastest. The data says the opposite — and the relationship is not linear but **U-shaped**.
+
+Drawing on the [Intruder 2026 Attack Surface Management Index](https://www.intruder.io/blog/attack-surface-exposures) and its 2025 predecessor:
+
+- **Small organizations are fastest.** Firms under ~50 employees remediate critical exposures in roughly **14–18 days**. Small, homogeneous estates with few change-control gates can simply apply the update.
+- **Mid-to-large organizations are slowest.** Remediation time *rises* with headcount and peaks for organizations of **5,000–10,000 employees at around 56 days** — roughly **four times slower** than small businesses.
+- **The very largest improve again.** Beyond that peak, the biggest enterprises recover somewhat, as mature automation and dedicated platform teams start to pay off.
+
+So **yes, slowness is related to organizational complexity**, which tracks size — but it is complexity, not headcount itself, that does the damage. The mid-large band is the worst of both worlds: large enough to run heterogeneous, legacy-laden, tightly change-controlled estates, but not yet large enough to have fully automated remediation across them. Specific drivers:
+
+1. **Heterogeneity.** More teams, more operating-system versions, more bespoke integrations — each a reason a given patch might break something.
+2. **Change control.** Maintenance windows, approvals and regression testing add latency that a two-person startup does not carry.
+3. **Legacy and uptime pressure.** Systems that "cannot go down" are precisely the ones that go unpatched.
+
+## A Patch SLA for Woodgrove {#sec-ch18-woodgrove}
+
+Woodgrove — a regulated insurer — sits squarely in the slow mid-large band, so patch velocity must be engineered, not assumed. The data above argues for a risk-tiered policy rather than a single deadline:
+
+- **KEV-listed / actively exploited:** patch within **48–72 hours**, out of band, accepting the change-control friction. These are the flaws the 26%/43-day figures show the industry handling worst.
+- **Critical (CVSS ≥ 9.0), not yet exploited:** within **14 days**.
+- **High:** within **30 days**; **Medium:** within **90 days**.
+
+Two architectural choices in this book make the SLA achievable despite Woodgrove's complexity:
+
+- **Running a current, supported platform.** Targeting MongoDB Enterprise 9.0 (@sec-ch01-platform) keeps the database on a release that *receives* security fixes; an end-of-life version has a patch velocity of zero by definition.
+- **Shrinking the exposed surface.** The network hardening of @sec-ch03 and the host hardening of @sec-ch21 reduce the number of internet-reachable components whose CVEs become emergencies — the edge devices and VPNs the 2025 DBIR identifies as the fastest-growing exploitation target. Fewer exposed components means fewer out-of-band fire drills, which is itself a way to patch the ones that remain faster.

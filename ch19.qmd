@@ -1,0 +1,66 @@
+# Breach Outcomes: Theft, Ransom, and Denial {#sec-ch19}
+
+::: {.callout-note title="Builds On"}
+This advanced topic integrates **Chapter 2** (@sec-ch02), in particular the STRIDE analysis in @sec-ch02-stride, the crypto-shredding and backup discussion of **Chapter 8** (@sec-ch08-shredding), the immutable-log store of @sec-ch13-worm, and the detection work of **Chapter 14** (@sec-ch14). STRIDE named the categories of harm; this chapter attaches numbers to them and asks what actually happens to an organization after the breach.
+:::
+
+When a database is breached, the attacker does one (or more) of four things with it. Each has a different frequency, a different remedy, and maps to a different control already in this book. Knowing the relative likelihood of each is what lets Woodgrove invest proportionately.
+
+## Four Outcomes of a Database Breach {#sec-ch19-taxonomy}
+
+| Outcome | What the attacker does | Primary Woodgrove control |
+| :--- | :--- | :--- |
+| **Theft / extortion** | Copies the data and sells or ransoms it | Encryption (@sec-ch06, @sec-ch07, @sec-ch08) |
+| **Encryption for ransom** | Encrypts the data in place, demands payment for the key | Immutable backups, crypto-shredding readiness (@sec-ch08-shredding) |
+| **Destruction / denial** | Deletes data or takes the service down | Backups, resource isolation (@sec-ch21), availability monitoring |
+| **Inference** | Learns secrets *without* reading plaintext | Encryption-mode discipline (@sec-ch20) |
+
+The fourth outcome is subtle enough to warrant its own chapter (@sec-ch20). The first three are quantified below.
+
+## Data Theft and Extortion {#sec-ch19-theft}
+
+The dominant trend of recent years is a shift *away* from encryption and *toward* pure data theft. Stealing is quieter than encrypting, needs no decryptor to be built, and defeats the one defence most organizations have invested in — backups.
+
+- **77%** of ransomware intrusions in 2025 involved confirmed **data theft**, up from 57% the year before — [Mandiant M-Trends 2025](https://www.mandiant.com/m-trends).
+- Exfiltration-*only* attacks (theft with no encryption at all) rose from **2% to 22%** of incident-response cases in a single year — [Arctic Wolf 2025 Threat Report](https://arcticwolf.com/).
+- Among cyber-insurance extortion claims, data-theft-without-encryption reached **65%** of claims in the second half of 2025, up from 49% in the first half — [Resilience](https://cyberresilience.com/blog/changing-tactics-of-ransomware).
+
+For an insurer holding health data (GDPR Art. 9) and payment data (PCI DSS), theft is the worst-case outcome precisely because it is **irreversible**: once the data is copied, no backup, patch or restore undoes the disclosure. This is the single strongest argument for the application-level cryptography of Chapters 6–8. If the attacker exfiltrates BinData ciphertext (@sec-ch06-arch) rather than plaintext, the theft is a non-event: there is nothing to disclose and, under GDPR Art. 34, often nothing to notify.
+
+## Encryption, Ransom, and Restore {#sec-ch19-ransom}
+
+For the attacks that *do* still encrypt, the [Sophos State of Ransomware 2025](https://www.sophos.com/en-us/blog/the-state-of-ransomware-2025) survey of 3,400 IT and security leaders gives the clearest picture of what organizations actually do next:
+
+| Response | Share | Note |
+| :--- | :--- | :--- |
+| **Paid the ransom** and got data back | **49%** | Down from 56% the prior year, but still the 2nd-highest in six years |
+| **Restored from backups** | **54%** | The *lowest* in six years |
+| Eventually recovered data (by any route) | **97%** | Combines payment, backups and other means |
+
+The economics have shifted in the victim's favour at the margin: the median ransom **payment fell to \$1 million** (from \$2 million the year before), and **53%** of paying organizations negotiated the demand down from the initial ask. But two facts should temper any comfort:
+
+1. **Backup reliance is falling, not rising.** The drop to 54% reflects attackers deliberately targeting backups first — which is why @sec-ch13-worm specifies *immutable* (WORM) storage for logs and why the same principle must extend to data backups.
+2. **Paying does not undo theft.** With 77% of these attacks also stealing the data (above), the decryptor the ransom buys addresses only the availability harm, not the disclosure harm. The data is still gone.
+
+::: {.callout-caution title="In the News: Medibank (2022)"}
+When Australian health insurer Medibank was breached in 2022, the attackers did **not** encrypt — they stole the health records of ~9.7 million people and, when Medibank refused to pay, published them. No backup could help: the harm was disclosure, not loss of availability ([Al Jazeera coverage](https://www.aljazeera.com/economy/2022/11/9/cyber-extortionist-leaks-australians-medical-records-online)). For a health insurer like Woodgrove, Medibank is the defining case for Queryable Encryption on health data (@sec-ch07): the only durable defence against publication is that the stolen records were never plaintext.
+:::
+
+## Destruction and Denial of Service {#sec-ch19-dos}
+
+The least common but highest-shock outcome is destruction: deleting data or rendering the service unusable, sometimes with no ransom demand at all. Clean public percentages for *wiper-only* attacks are scarce — the category is a minority of incidents and is often mislabelled as ransomware — but the mechanism matters for an insurer whose policy-servicing systems must stay available.
+
+Two sub-cases:
+
+- **Masquerade wipers.** Malware that presents as ransomware but has no working decryptor — destruction disguised as extortion. NotPetya (2017) is the canonical example, causing billions in damage while posing as recoverable ransomware. A ransom payment buys nothing because recovery was never on offer.
+- **Resource-exhaustion denial.** A compromised or hostile client that drives the database into memory or CPU exhaustion, taking it down without stealing anything. This is where the host-level `cgroup` resource limits of @sec-ch21 earn their place: capping `MemoryMax` and `CPUQuota` for the `mongod` service turns a potential outage into a contained, survivable throttle.
+
+## Mapping Outcomes to Woodgrove Controls {#sec-ch19-woodgrove}
+
+The frequencies above argue for a specific ordering of investment:
+
+1. **Theft is the most likely and most irreversible outcome**, so application-level encryption (@sec-ch06, @sec-ch07, @sec-ch08) is the highest priority — it is the only control that makes a successful exfiltration harmless.
+2. **Ransom resilience depends on backups the attacker cannot reach**, so extend the WORM principle of @sec-ch13-worm from logs to data backups, and keep crypto-shredding keys (@sec-ch08-shredding) outside the blast radius.
+3. **Denial is rarer but must be survivable**, so pair availability monitoring (@sec-ch14) with the resource isolation of @sec-ch21.
+
+The through-line is that *no single control covers all four outcomes*. Encryption defeats theft and inference but not deletion; backups defeat ransom and destruction but not disclosure. Defence in depth is not a slogan here — it is the direct consequence of the breach-outcome statistics.

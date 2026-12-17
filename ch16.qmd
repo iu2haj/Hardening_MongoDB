@@ -1,0 +1,40 @@
+# Privileged Credentials in Modern Breaches {#sec-ch16}
+
+::: {.callout-note title="Builds On"}
+This advanced topic integrates **Chapter 2** (@sec-ch02), in particular the threat-actor analysis in @sec-ch02-actors, and **Chapter 4** (@sec-ch04), in particular @sec-ch04-scram. Those chapters introduced *who* attacks the database and *how* authentication is meant to stop them. This chapter quantifies how often the attacker simply logs in with a valid privileged credential instead of breaking anything.
+:::
+
+## How Often Privileged Credentials Are the Way In {#sec-ch16-data}
+
+The central finding of the last decade of breach telemetry is uncomfortable for anyone who invests only in perimeter defences: attackers increasingly do not *hack in*, they *log in*. Valid credentials — and especially privileged ones — are the single most reliable way through the front door.
+
+The headline numbers, drawn from large, independently collected datasets, are consistent on the direction even where they disagree on the exact percentage:
+
+| Measure | Figure | Source |
+| :--- | :--- | :--- |
+| Breaches whose **initial access** was credential abuse | **22%** (the single largest initial vector, ahead of vulnerability exploitation at 20% and phishing at 16%) | [Verizon 2025 DBIR](https://www.verizon.com/business/resources/reports/2025-dbir-data-breach-investigations-report.pdf) |
+| Breaches involving credential abuse **at some stage** of the attack chain | **~39%** | [Verizon 2026 DBIR](https://www.verizon.com/business/resources/Td15/reports/2026-dbir-data-breach-investigations-report.pdf) |
+| "Basic web application attacks" that used **stolen credentials** | **~88%** | [Verizon 2025 DBIR](https://www.verizon.com/business/resources/reports/2025-dbir-data-breach-investigations-report.pdf) |
+| Ransomware victims whose credentials had **already been exposed** in infostealer logs | **54%** | [SpyCloud analysis of the 2025 DBIR](https://spycloud.com/blog/verizon-2025-data-breach-report-insights/) |
+
+Read those four rows together and a single story emerges. Around **one breach in five begins** with a credential the attacker should never have had, that share rises to roughly **two in five** when you count credential abuse anywhere in the attack, and for the web-facing applications most relevant to an insurer, stolen credentials are present in the overwhelming majority of incidents.
+
+::: {.callout-caution title="In the News: Snowflake Customer Compromises (2024)"}
+In 2024, attackers used credentials stolen by infostealer malware — many of them months or years old and never rotated — to log in to around 165 Snowflake customer tenants that had not enabled multi-factor authentication. No vulnerability in Snowflake was exploited; the accounts simply had valid passwords and no second factor. The downstream victims included AT&T and Ticketmaster, and the data stolen ran to hundreds of millions of records ([TechCrunch coverage](https://techcrunch.com/2024/06/10/what-we-know-about-the-snowflake-customer-data-breaches/)). The lesson for @sec-ch04 is direct: a password alone, however strong, is a credential that can be stolen once and replayed forever.
+:::
+
+Why *privileged* credentials specifically? Three reasons compound:
+
+1. **Reach.** A database administrator or `root`/service account can read every collection, disable auditing (@sec-ch13), and reach the keys and keyfiles that protect everything else (the subject of @sec-ch17).
+2. **Longevity.** Privileged service accounts are rarely rotated because rotation risks breaking production. The Snowflake intrusions turned on exactly this: credentials that were valid long after the laptop they were stolen from had been reimaged.
+3. **Low noise.** A valid login from a privileged account generates no exploit signature and no crash. Without behavioural monitoring (@sec-ch14) it is indistinguishable from legitimate work.
+
+## What This Means for Woodgrove {#sec-ch16-woodgrove}
+
+The data reframes the authentication work in @sec-ch04 from "good practice" to "the highest-leverage control in the book." Three design choices follow directly from the numbers above:
+
+- **Remove static passwords for humans.** The 22% initial-access figure is dominated by reusable secrets. OIDC with mandatory MFA for human operators (@sec-ch04-oidc) converts a stealable, replayable password into a phishing-resistant, time-bound session.
+- **Remove static passwords for machines.** Woodgrove's microservices authenticate with X.509 client certificates (@sec-ch04-x509), not connection-string passwords. A certificate cannot be harvested from an infostealer log the way a `.env` file can, and it has an expiry date that caps the replay window.
+- **Assume the privileged credential will eventually leak, and limit what it can do.** This is why least-privilege RBAC (@sec-ch05), per-field encryption (@sec-ch06, @sec-ch07) and behavioural detection (@sec-ch14) matter even when authentication is strong: they shrink the blast radius of the one login that gets through.
+
+The uncomfortable corollary — what an attacker can do *after* they hold a privileged credential on the host — is the subject of the next chapter.

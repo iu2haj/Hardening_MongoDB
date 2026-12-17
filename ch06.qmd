@@ -35,6 +35,10 @@ CSFLE addresses exactly this scenario. When fields are encrypted in the applicat
 
 ## Deterministic vs. Random Encryption {#sec-ch06-modes}
 
+::: {.callout-note title="Advanced Topic: Statistical Inference Against Encrypted Data"}
+Deterministic encryption leaks more than its ciphertext suggests. @sec-ch20 documents the published Naveed–Kamara–Wright inference attacks (@sec-ch20-ppe) that recovered patient attributes from CryptDB-style encrypted health records, and the design rules that follow for CSFLE and QE.
+:::
+
 | Encryption Type | Cryptographic Algorithm | Database Capability | Security Profile | Recommended Fields |
 | :--- | :--- | :--- | :--- | :--- |
 | **Deterministic** | `AEAD_AES_256_CBC_HMAC_SHA_512-Deterministic` | Supports exact equality queries (`$eq`). | Susceptible to frequency analysis on low-cardinality values. | Tax ID, IBAN, Social Security Number. |
