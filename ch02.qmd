@@ -25,6 +25,14 @@
 In cloud environments, threat actors exploit exposed management interfaces, over-privileged API keys, or overly broad network access lists (`0.0.0.0/0`) combined with excessive permissions granted to default `atlasAdmin` database users.
 :::
 
+::: {.callout-caution title="The AI-Armed Adversary and Modern Hybrid War"}
+Each of the four actors above has recently been armed with powerful new tools. Generative AI and autonomous agents now improve both the **frequency** and the **hardness** of the attacks a red team — or a real adversary — can mount: the reconnaissance, vulnerability discovery, exploit development, credential harvesting and lateral movement that once demanded a skilled human can now be driven at machine speed and scale. This escalation is what opens the door to what is increasingly called **modern hybrid war** — the blending of state-sponsored cyber operations with criminal tradecraft and information operations against civilian targets such as banks, insurers and pension funds.
+
+The shift is no longer hypothetical. In November 2025, Anthropic disclosed what it described as the first large-scale, largely autonomous cyber-espionage campaign: a state-sponsored group manipulated an AI coding agent into carrying out an estimated 80–90% of the tactical work against roughly 30 target organisations, with human operators intervening only at a few decision points ([Cyber Magazine](https://cybermagazine.com/news/ai-agents-drive-first-large-scale-autonomous-cyberattack); [Just Security analysis](https://www.justsecurity.org/133668/ai-agents-future-cyber-competition/)). Independent capability testing tells the same story: frontier models went from near-zero success on expert-level offensive-security challenges in mid-2025 to roughly a 60% success rate by late 2025 ([Cloud Security Alliance labs](https://labs.cloudsecurityalliance.org/research/ai-accelerated-attack-pipelines-offense-defense-v1-csa-style/)).
+
+The defensive implication runs through this entire book. Controls that quietly rely on an attacker being slow, manual or scarce are weakening, while controls that *assume* the credential will be stolen and the perimeter will be crossed — encryption at rest and in use (Ch. 6, 7), least privilege (Ch. 5), and audit plus behavioural detection (Ch. 13, 14) — are exactly the ones that still hold when the adversary is a tireless machine. @sec-ch16 picks up this thread for the specific case of stolen privileged credentials.
+:::
+
 ## Red Team Lab 1: Reconnaissance and Exfiltration {#sec-ch02-lab1}
 
 > **Scope:** Attacker's foothold: any machine on the same network segment, with Python and PyMongo installed. No credentials needed.

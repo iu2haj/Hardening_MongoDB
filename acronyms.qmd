@@ -36,6 +36,7 @@
 | **KMS** | Key Management Service |
 | **KYC** | Know Your Customer |
 | **mTLS** | Mutual Transport Layer Security |
+| **NIS2** | Network and Information Security Directive 2 (Directive (EU) 2022/2555) |
 | **OCSP** | Online Certificate Status Protocol |
 | **OIDC** | OpenID Connect |
 | **OPE** | Order-Preserving Encryption |
