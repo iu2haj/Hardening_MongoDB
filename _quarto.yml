@@ -54,6 +54,7 @@ book:
         - ch20.qmd
         - ch21.qmd
   appendices:
+    - attack-mapping.qmd
     - analytical-index.qmd
 
 language:
@@ -73,6 +74,8 @@ format:
     toc: true
     number-sections: true
     colorlinks: true
+    # DRAFT watermark on every PDF page; remove this line for a final release.
+    include-in-header: draft-watermark.tex
     include-before-body: cover.tex
     geometry:
       - top=25mm

@@ -1,0 +1,99 @@
+# MITRE ATT&CK Technique Reference {#sec-attack-mapping .unnumbered}
+
+This appendix is the single authoritative mapping between the threats and detection techniques discussed throughout the book and the [MITRE ATT&CK®](https://attack.mitre.org/) framework (Adversarial Tactics, Techniques, and Common Knowledge). Every technique identifier links to its official page on `attack.mitre.org`. Where a chapter refers to a threat or a detection, it cites the technique code shown here.
+
+::: {.callout-note title="How to read this appendix"}
+ATT&CK describes attacker behaviour, grouped into **tactics** (the adversary's goal — *why*) and **techniques** (the method — *how*). A code such as `T1078` is a technique; a code such as `T1078.004` is a sub-technique. MITRE ATT&CK is a registered trademark of The MITRE Corporation; the identifiers and names below are reproduced for reference and are © The MITRE Corporation. This mapping is the authors' interpretation of how each technique applies to the Woodgrove scenario, not an official MITRE product.
+:::
+
+## Reconnaissance and Discovery
+
+| Technique | Woodgrove Vector | Where in the Book |
+| :--- | :--- | :--- |
+| [T1595 — Active Scanning](https://attack.mitre.org/techniques/T1595/) | Scanning for an exposed `mongod` on TCP 27017. | @sec-ch02-lab1 |
+| [T1046 — Network Service Discovery](https://attack.mitre.org/techniques/T1046/) | Enumerating the open database port on the network segment. | @sec-ch02-lab1, @sec-ch01-lab |
+| [T1589 — Gather Victim Identity Information](https://attack.mitre.org/techniques/T1589/) | Harvesting KYC/PII to seed social engineering or stuffing. | @sec-ch02-actors |
+| [T1087 — Account Discovery](https://attack.mitre.org/techniques/T1087/) | Listing database users and roles after a foothold. | @sec-ch13-filter |
+| [T1069 — Permission Groups Discovery](https://attack.mitre.org/techniques/T1069/) | Enumerating RBAC roles to find a privilege path. | @sec-ch05, @sec-ch13-filter |
+| [T1526 — Cloud Service Discovery](https://attack.mitre.org/techniques/T1526/) | Probing Atlas management interfaces and API keys. | @sec-ch02-actors |
+
+## Initial Access
+
+| Technique | Woodgrove Vector | Where in the Book |
+| :--- | :--- | :--- |
+| [T1190 — Exploit Public-Facing Application](https://attack.mitre.org/techniques/T1190/) | NoSQL injection on the KYC lookup; SSRF/RCE on the portal; exploiting an unpatched CVE. | @sec-ch02-lab2, @sec-ch18 |
+| [T1078 — Valid Accounts](https://attack.mitre.org/techniques/T1078/) | Logging in with a stolen or leaked privileged credential. | @sec-ch16, @sec-ch16-data, @sec-ch04 |
+| [T1078.004 — Valid Accounts: Cloud Accounts](https://attack.mitre.org/techniques/T1078/004/) | Reusing a compromised Atlas / cloud identity. | @sec-ch16-data |
+| [T1133 — External Remote Services](https://attack.mitre.org/techniques/T1133/) | Reaching an internet-exposed management or SSH service. | @sec-ch03-transit, @sec-ch21 |
+
+## Credential Access
+
+| Technique | Woodgrove Vector | Where in the Book |
+| :--- | :--- | :--- |
+| [T1110 — Brute Force](https://attack.mitre.org/techniques/T1110/) | Guessing SCRAM passwords on an exposed instance. | @sec-ch04-scram, @sec-ch13-filter |
+| [T1110.004 — Brute Force: Credential Stuffing](https://attack.mitre.org/techniques/T1110/004/) | Replaying credentials from infostealer logs. | @sec-ch16-data |
+| [T1552 — Unsecured Credentials](https://attack.mitre.org/techniques/T1552/) | Connection strings and secrets left in config or environment. | @sec-ch16-woodgrove, @sec-ch17 |
+| [T1552.001 — Unsecured Credentials: Credentials In Files](https://attack.mitre.org/techniques/T1552/001/) | Reading the member **keyfile** or a `.env` with the DB password. | @sec-ch17-keyfile |
+| [T1555 — Credentials from Password Stores](https://attack.mitre.org/techniques/T1555/) | Extracting secrets from a vault or password store on the host. | @sec-ch16-data |
+| [T1003 — OS Credential Dumping](https://attack.mitre.org/techniques/T1003/) | Dumping credentials/keys from a compromised host's memory. | @sec-ch17-model |
+| [T1528 — Steal Application Access Token](https://attack.mitre.org/techniques/T1528/) | Stealing an OIDC/OAuth token to impersonate an operator. | @sec-ch04-oidc |
+| [T1040 — Network Sniffing](https://attack.mitre.org/techniques/T1040/) | Capturing cleartext credentials on unencrypted TCP 27017. | @sec-ch03-transit |
+
+## Lateral Movement and Privilege Escalation
+
+| Technique | Woodgrove Vector | Where in the Book |
+| :--- | :--- | :--- |
+| [T1021 — Remote Services](https://attack.mitre.org/techniques/T1021/) | Pivoting to other cluster members with reused trust. | @sec-ch17 |
+| [T1021.004 — Remote Services: SSH](https://attack.mitre.org/techniques/T1021/004/) | SSH to a database node as `root` or `mongodb`. | @sec-ch17-model, @sec-ch21-owner |
+| [T1068 — Exploitation for Privilege Escalation](https://attack.mitre.org/techniques/T1068/) | Exploiting an unpatched local CVE to gain `root`. | @sec-ch18, @sec-ch21-sandbox |
+| [T1548 — Abuse Elevation Control Mechanism](https://attack.mitre.org/techniques/T1548/) | Abusing `sudo`/setuid or an over-permissive service account. | @sec-ch21-owner, @sec-ch21-sandbox |
+
+## Collection and Exfiltration
+
+| Technique | Woodgrove Vector | Where in the Book |
+| :--- | :--- | :--- |
+| [T1005 — Data from Local System](https://attack.mitre.org/techniques/T1005/) | Reading the raw WiredTiger `.wt` files or a RAM cache. | @sec-ch02-actors, @sec-ch03-ear |
+| [T1213 — Data from Information Repositories](https://attack.mitre.org/techniques/T1213/) | Bulk-reading PII/PHI collections through the database. | @sec-ch14-rules |
+| [T1530 — Data from Cloud Storage](https://attack.mitre.org/techniques/T1530/) | Exfiltrating an Atlas snapshot or exposed backup. | @sec-ch03-ear |
+| [T1557 — Adversary-in-the-Middle](https://attack.mitre.org/techniques/T1557/) | Intercepting an unencrypted microservice-to-DB session. | @sec-ch02-stride, @sec-ch03-transit |
+| [T1020 — Automated Exfiltration](https://attack.mitre.org/techniques/T1020/) | Scripted scraping of health profiles at scale. | @sec-ch02-lab1, @sec-ch14-rules |
+| [T1041 — Exfiltration Over C2 Channel](https://attack.mitre.org/techniques/T1041/) | Sending stolen records out over the attacker's channel. | @sec-ch19-theft |
+| [T1048 — Exfiltration Over Alternative Protocol](https://attack.mitre.org/techniques/T1048/) | Smuggling data out over DNS/HTTPS to evade controls. | @sec-ch19-theft |
+| [T1537 — Transfer Data to Cloud Account](https://attack.mitre.org/techniques/T1537/) | Copying data to an attacker-controlled cloud account. | @sec-ch19-theft |
+
+## Defense Evasion
+
+| Technique | Woodgrove Vector | Where in the Book |
+| :--- | :--- | :--- |
+| [T1562 — Impair Defenses](https://attack.mitre.org/techniques/T1562/) | Disabling MongoDB auditing after gaining privilege. | @sec-ch13-filter, @sec-ch13-worm |
+| [T1562.001 — Impair Defenses: Disable or Modify Tools](https://attack.mitre.org/techniques/T1562/001/) | Turning off the audit subsystem or log forwarder. | @sec-ch13-worm |
+| [T1070 — Indicator Removal](https://attack.mitre.org/techniques/T1070/) | Deleting or truncating the local `audit.json`. | @sec-ch13-worm |
+| [T1070.002 — Indicator Removal: Clear Linux or Mac System Logs](https://attack.mitre.org/techniques/T1070/002/) | Clearing host logs to hide the intrusion timeline. | @sec-ch13-worm |
+| [T1098 — Account Manipulation](https://attack.mitre.org/techniques/T1098/) | Granting extra roles to a controlled account. | @sec-ch13-filter |
+| [T1136 — Create Account](https://attack.mitre.org/techniques/T1136/) | Creating a hidden rogue database user for persistence. | @sec-ch13-filter |
+
+## Impact
+
+| Technique | Woodgrove Vector | Where in the Book |
+| :--- | :--- | :--- |
+| [T1565 — Data Manipulation](https://attack.mitre.org/techniques/T1565/) | Altering records to commit or conceal fraud. | @sec-ch02-stride, @sec-ch19 |
+| [T1565.001 — Data Manipulation: Stored Data Manipulation](https://attack.mitre.org/techniques/T1565/001/) | Rewriting a SEPA **IBAN** in the payment collection. | @sec-ch14-rules, @sec-ch02-stride |
+| [T1486 — Data Encrypted for Impact](https://attack.mitre.org/techniques/T1486/) | Ransomware encrypting the database for extortion. | @sec-ch19-ransom |
+| [T1490 — Inhibit System Recovery](https://attack.mitre.org/techniques/T1490/) | Deleting backups/snapshots to force a ransom payment. | @sec-ch19-ransom |
+| [T1498 — Network Denial of Service](https://attack.mitre.org/techniques/T1498/) | Flooding the service to deny availability. | @sec-ch19-dos |
+| [T1499 — Endpoint Denial of Service](https://attack.mitre.org/techniques/T1499/) | Unindexed regex queries exhausting the server. | @sec-ch02-stride, @sec-ch19-dos |
+| [T1489 — Service Stop](https://attack.mitre.org/techniques/T1489/) | Stopping `mongod` to take the service offline. | @sec-ch19-dos |
+
+## Detection Coverage
+
+The blue-team controls in Part VI are organised so that each detection maps back to the technique it is meant to catch. The table below reads the mapping from the defender's side.
+
+| Detection / Control | Techniques Detected | Where in the Book |
+| :--- | :--- | :--- |
+| Audit of authentication failures | [T1110 — Brute Force](https://attack.mitre.org/techniques/T1110/) | @sec-ch13-filter |
+| Audit of user/role and DDL changes | [T1098 — Account Manipulation](https://attack.mitre.org/techniques/T1098/), [T1136 — Create Account](https://attack.mitre.org/techniques/T1136/) | @sec-ch13-filter |
+| Audit of sensitive-collection reads | [T1213 — Data from Information Repositories](https://attack.mitre.org/techniques/T1213/), [T1020 — Automated Exfiltration](https://attack.mitre.org/techniques/T1020/) | @sec-ch13-filter |
+| WORM / off-host log forwarding | [T1562 — Impair Defenses](https://attack.mitre.org/techniques/T1562/), [T1070 — Indicator Removal](https://attack.mitre.org/techniques/T1070/) | @sec-ch13-worm |
+| **WG-DET-01** change-stream on IBAN | [T1565.001 — Stored Data Manipulation](https://attack.mitre.org/techniques/T1565/001/) | @sec-ch14-rules |
+| **WG-DET-02** audit-log read-rate monitor | [T1020 — Automated Exfiltration](https://attack.mitre.org/techniques/T1020/), [T1213 — Data from Information Repositories](https://attack.mitre.org/techniques/T1213/) | @sec-ch14-rules |
+| **WG-DET-03** off-hours admin access | [T1078 — Valid Accounts](https://attack.mitre.org/techniques/T1078/) | @sec-ch14-rules |

@@ -5,6 +5,7 @@
 | **2FA / MFA** | Two-Factor / Multi-Factor Authentication |
 | **AES-GCM** | Advanced Encryption Standard — Galois/Counter Mode |
 | **AML** | Anti-Money Laundering |
+| **ATT&CK** | Adversarial Tactics, Techniques, and Common Knowledge (MITRE) |
 | **BMI** | Body Mass Index |
 | **BSON** | Binary JSON |
 | **BYOK** | Bring Your Own Key |

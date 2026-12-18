@@ -13,6 +13,16 @@ Logging every database read introduces performance degradation and generates exc
 3. User and role mutations (`createUser`, `dropUser`, `grantRolesToUser`, `revokeRolesFromUser`, `createRole`, ...).
 4. Read/Write operations on high-sensitivity collections (health profiles and payment methods, stored as `db_wg_9f4a.c_02_f3` and `db_wg_9f4a.c_03_b1` after @sec-ch09).
 
+::: {.callout-note title="MITRE ATT&CK: What This Audit Trail Detects"}
+Each audited category maps to the attacker technique it is meant to surface (full reference in @sec-attack-mapping):
+
+- Authentication failures → [T1110 — Brute Force](https://attack.mitre.org/techniques/T1110/).
+- User/role mutations and DDL → [T1098 — Account Manipulation](https://attack.mitre.org/techniques/T1098/) and [T1136 — Create Account](https://attack.mitre.org/techniques/T1136/) (an attacker planting a rogue admin user for persistence).
+- Reads on health and payment collections → [T1213 — Data from Information Repositories](https://attack.mitre.org/techniques/T1213/) and [T1020 — Automated Exfiltration](https://attack.mitre.org/techniques/T1020/).
+
+The reason the trail must leave the host (@sec-ch13-worm) is that a privileged attacker's next move is [T1562 — Impair Defenses](https://attack.mitre.org/techniques/T1562/) (disabling auditing) and [T1070 — Indicator Removal](https://attack.mitre.org/techniques/T1070/), in particular [T1070.002 — Clear Linux or Mac System Logs](https://attack.mitre.org/techniques/T1070/002/) (deleting the local `audit.json`).
+:::
+
 > **Scope:** Database host, `/etc/mongod.conf`, applied by a restart. The audit file is then shipped off the host by the log forwarder (@sec-ch13-worm).
 >
 > **Gap addressed:** Closes the repudiation gap from @sec-ch02: privileged changes, failed logins and every touch of health and payment data now leave evidence, without flooding storage with routine reads.

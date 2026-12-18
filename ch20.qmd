@@ -6,6 +6,10 @@
 This advanced topic integrates **Chapter 6** (@sec-ch06), in particular deterministic vs random encryption in @sec-ch06-modes and the frequency-analysis demonstration in @sec-ch06-verify, and the leakage comparison of **Chapter 7** (@sec-ch07-leakage). Those sections warned that deterministic encryption leaks. This chapter documents the published attacks that prove it, so the warning is understood as a measured risk, not a slogan.
 :::
 
+::: {.callout-note title="MITRE ATT&CK Techniques"}
+Inference against encrypted data is a cryptographic side-channel rather than a single named ATT&CK technique. The closest behavioural mapping is [T1040 — Network Sniffing](https://attack.mitre.org/techniques/T1040/) (capturing ciphertext and access patterns for later offline analysis), combined with the attacker's own correlation against public datasets. The defence — randomized encryption by default — is what denies the leakage these techniques feed on. Full reference in @sec-attack-mapping.
+:::
+
 Encryption protects the *content* of a value. It does not automatically protect everything an attacker can learn *about* that value — how often it repeats, how it orders relative to others, how large it is, or when it is accessed. When those side-signals correlate with public information, an attacker can recover secrets without ever decrypting a single byte. This is **inference**, the fourth breach outcome of @sec-ch19, and it is the reason @sec-ch06-modes insists that deterministic encryption be the exception, not the default.
 
 ## Why Ciphertext Can Still Leak {#sec-ch20-why}

@@ -6,6 +6,10 @@
 This advanced topic integrates **Chapter 2** (@sec-ch02), in particular the threat-actor analysis in @sec-ch02-actors, and **Chapter 4** (@sec-ch04), in particular @sec-ch04-scram. Those chapters introduced *who* attacks the database and *how* authentication is meant to stop them. This chapter quantifies how often the attacker simply logs in with a valid privileged credential instead of breaking anything.
 :::
 
+::: {.callout-note title="MITRE ATT&CK Techniques"}
+[T1078 — Valid Accounts](https://attack.mitre.org/techniques/T1078/) and [T1078.004 — Cloud Accounts](https://attack.mitre.org/techniques/T1078/004/); [T1110 — Brute Force](https://attack.mitre.org/techniques/T1110/) and [T1110.004 — Credential Stuffing](https://attack.mitre.org/techniques/T1110/004/); [T1552.001 — Credentials In Files](https://attack.mitre.org/techniques/T1552/001/); [T1555 — Credentials from Password Stores](https://attack.mitre.org/techniques/T1555/); [T1528 — Steal Application Access Token](https://attack.mitre.org/techniques/T1528/). Full reference in @sec-attack-mapping.
+:::
+
 ## How Often Privileged Credentials Are the Way In {#sec-ch16-data}
 
 The central finding of the last decade of breach telemetry is uncomfortable for anyone who invests only in perimeter defences: attackers increasingly do not *hack in*, they *log in*. Valid credentials — and especially privileged ones — are the single most reliable way through the front door.

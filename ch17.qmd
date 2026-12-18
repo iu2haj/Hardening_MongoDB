@@ -6,6 +6,10 @@
 This advanced topic integrates **Chapter 3** (@sec-ch03), in particular the internal PKI in @sec-ch03-pki and encryption at rest in @sec-ch03-ear, and **Chapter 4** (@sec-ch04), in particular X.509 authentication in @sec-ch04-x509. Those chapters built the keyfile and the member certificates. This chapter shows, step by step, what an attacker who already holds a privileged account on the *host* can do with them — and why that shapes how you protect them.
 :::
 
+::: {.callout-note title="MITRE ATT&CK Techniques"}
+[T1552.001 — Credentials In Files](https://attack.mitre.org/techniques/T1552/001/) (reading the keyfile or `member.pem`); [T1078 — Valid Accounts](https://attack.mitre.org/techniques/T1078/) (authenticating as `__system`); [T1003 — OS Credential Dumping](https://attack.mitre.org/techniques/T1003/); [T1021.004 — Remote Services: SSH](https://attack.mitre.org/techniques/T1021/004/) for movement between cluster nodes. Full reference in @sec-attack-mapping.
+:::
+
 ::: {.callout-important title="Scope and Intent"}
 Everything below assumes the attacker has **already won the host**: they hold `root` or the `mongodb` service account on a cluster node, the starting point quantified in @sec-ch16. The purpose is defensive. Understanding precisely how a stolen keyfile or member key is replayed is the only way to understand why the hardening in @sec-ch17-hardening and @sec-ch21 is necessary. This is the attacker's view of controls Woodgrove has already deployed on its own systems.
 :::

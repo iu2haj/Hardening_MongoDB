@@ -1,0 +1,9 @@
+% DRAFT watermark on every page of the PDF edition.
+% To remove the watermark for a final release, delete the line
+%   include-in-header: draft-watermark.tex
+% from the `pdf:` block in _quarto.yml (or comment it out).
+\usepackage{draftwatermark}
+\SetWatermarkText{DRAFT}
+\SetWatermarkScale{4}
+% 0 = black, 1 = white. 0.9 is a light grey that stays legible under the body text.
+\SetWatermarkLightness{0.9}

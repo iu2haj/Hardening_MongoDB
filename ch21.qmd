@@ -6,6 +6,10 @@
 This advanced topic integrates **Chapter 3** (@sec-ch03), in particular the network and data-in-transit hardening of @sec-ch03-transit and encryption at rest in @sec-ch03-ear, and closes the loop on **Chapter 17** (@sec-ch17), where an attacker who held the host defeated the database's own cryptography. Chapter 3 hardened MongoDB; this chapter hardens the Ubuntu host *underneath* it, so that a compromise of one service does not become a compromise of the database files.
 :::
 
+::: {.callout-note title="MITRE ATT&CK Techniques"}
+Host hardening is a *mitigation* aimed at the techniques an attacker uses once on the box: [T1068 — Exploitation for Privilege Escalation](https://attack.mitre.org/techniques/T1068/), [T1548 — Abuse Elevation Control Mechanism](https://attack.mitre.org/techniques/T1548/), [T1552.001 — Credentials In Files](https://attack.mitre.org/techniques/T1552/001/) (the `0400` keyfile), [T1005 — Data from Local System](https://attack.mitre.org/techniques/T1005/) (the `.wt` files) and [T1021.004 — Remote Services: SSH](https://attack.mitre.org/techniques/T1021/004/). Full reference in @sec-attack-mapping.
+:::
+
 Every database control in this book runs on top of an operating system. @sec-ch17 showed the consequence starkly: an attacker with `root` — or even just read access to the `mongod` service account's files — reads the keyfile or member key and defeats encryption at rest, RBAC and membership authentication in one step. Host hardening is therefore not an optional extra; it is the foundation the database controls stand on. This chapter uses two complementary Linux mechanisms: **ownership** (who can touch the files) and **cgroups** (how much a process can consume), with the systemd sandboxing that ties them together on Ubuntu 24.04 LTS and later.
 
 ::: {.callout-note title="Why Ubuntu 24.04+ specifically"}
