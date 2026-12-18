@@ -14,12 +14,12 @@ When a database is breached, the attacker does one (or more) of four things with
 
 ## Four Outcomes of a Database Breach {#sec-ch19-taxonomy}
 
-| Outcome | What the attacker does | Primary Woodgrove control |
-| :--- | :--- | :--- |
-| **Theft / extortion** | Copies the data and sells or ransoms it | Encryption (@sec-ch06, @sec-ch07, @sec-ch08) |
-| **Encryption for ransom** | Encrypts the data in place, demands payment for the key | Immutable backups, crypto-shredding readiness (@sec-ch08-shredding) |
-| **Destruction / denial** | Deletes data or takes the service down | Backups, resource isolation (@sec-ch21), availability monitoring |
-| **Inference** | Learns secrets *without* reading plaintext | Encryption-mode discipline (@sec-ch20) |
+| Outcome | What the attacker does | Primary Woodgrove control | MITRE ATT&CK |
+| :--- | :--- | :--- | :--- |
+| **Theft / extortion** | Copies the data and sells or ransoms it | Encryption (@sec-ch06, @sec-ch07, @sec-ch08) | [T1041](https://attack.mitre.org/techniques/T1041/), [T1048](https://attack.mitre.org/techniques/T1048/), [T1537](https://attack.mitre.org/techniques/T1537/) |
+| **Encryption for ransom** | Encrypts the data in place, demands payment for the key | Immutable backups, crypto-shredding readiness (@sec-ch08-shredding) | [T1486](https://attack.mitre.org/techniques/T1486/), [T1490](https://attack.mitre.org/techniques/T1490/) |
+| **Destruction / denial** | Deletes data or takes the service down | Backups, resource isolation (@sec-ch21), availability monitoring | [T1485](https://attack.mitre.org/techniques/T1485/), [T1489](https://attack.mitre.org/techniques/T1489/), [T1498](https://attack.mitre.org/techniques/T1498/), [T1499](https://attack.mitre.org/techniques/T1499/) |
+| **Inference** | Learns secrets *without* reading plaintext | Encryption-mode discipline (@sec-ch20) | [T1040](https://attack.mitre.org/techniques/T1040/) |
 
 The fourth outcome is subtle enough to warrant its own chapter (@sec-ch20). The first three are quantified below.
 

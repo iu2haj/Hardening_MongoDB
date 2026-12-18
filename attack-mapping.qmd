@@ -78,6 +78,7 @@ ATT&CK describes attacker behaviour, grouped into **tactics** (the adversary's g
 | :--- | :--- | :--- |
 | [T1565 — Data Manipulation](https://attack.mitre.org/techniques/T1565/) | Altering records to commit or conceal fraud. | @sec-ch02-stride, @sec-ch19 |
 | [T1565.001 — Data Manipulation: Stored Data Manipulation](https://attack.mitre.org/techniques/T1565/001/) | Rewriting a SEPA **IBAN** in the payment collection. | @sec-ch14-rules, @sec-ch02-stride |
+| [T1485 — Data Destruction](https://attack.mitre.org/techniques/T1485/) | Dropping collections/databases or wiping records outright. | @sec-ch19-dos, @sec-ch15-killchain |
 | [T1486 — Data Encrypted for Impact](https://attack.mitre.org/techniques/T1486/) | Ransomware encrypting the database for extortion. | @sec-ch19-ransom |
 | [T1490 — Inhibit System Recovery](https://attack.mitre.org/techniques/T1490/) | Deleting backups/snapshots to force a ransom payment. | @sec-ch19-ransom |
 | [T1498 — Network Denial of Service](https://attack.mitre.org/techniques/T1498/) | Flooding the service to deny availability. | @sec-ch19-dos |

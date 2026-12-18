@@ -15,6 +15,8 @@ Unencrypted database traffic allows local attackers or compromised container sid
 > **Scope:** Database host (or any host on the same network segment) with packet-capture privileges, run while legitimate traffic is flowing.
 >
 > **Gap exposed:** Demonstrates that plaintext wire traffic exposes PII to anyone who can sniff the network, such as a compromised sidecar, a mirrored switch port or a hypervisor.
+>
+> **MITRE ATT&CK:** [T1040 — Network Sniffing](https://attack.mitre.org/techniques/T1040/), [T1557 — Adversary-in-the-Middle](https://attack.mitre.org/techniques/T1557/).
 
 ```bash
 # -i lo      : capture on the loopback interface (client and server share the VM)
@@ -153,6 +155,8 @@ MongoDB Enterprise provides native Encryption at Rest for the WiredTiger engine 
 > **Scope:** Database host, as `root`, before Encryption at Rest is enabled. In production this step is replaced by a KMIP key server.
 >
 > **Gap addressed:** Provides the master key for WiredTiger encryption, so that data files, journal and snapshots become unreadable away from the running server.
+>
+> **MITRE ATT&CK (mitigates):** [T1005 — Data from Local System](https://attack.mitre.org/techniques/T1005/) (reading raw `.wt` files), [T1530 — Data from Cloud Storage](https://attack.mitre.org/techniques/T1530/) (a stolen snapshot or backup).
 
 Create the local keyfile used in the lab:
 

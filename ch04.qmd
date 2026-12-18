@@ -6,6 +6,10 @@
 
 Static credential mechanisms such as SCRAM-SHA-256 are susceptible to credential stuffing, password reuse, and weak secret storage in application code.
 
+::: {.callout-note title="MITRE ATT&CK Techniques"}
+Password-based access is what makes these techniques work: [T1110 — Brute Force](https://attack.mitre.org/techniques/T1110/) and [T1110.004 — Credential Stuffing](https://attack.mitre.org/techniques/T1110/004/); [T1552.001 — Credentials In Files](https://attack.mitre.org/techniques/T1552/001/) (a password in application code or a `.env`); [T1040 — Network Sniffing](https://attack.mitre.org/techniques/T1040/) on an unencrypted link. The OIDC solution below also removes [T1528 — Steal Application Access Token](https://attack.mitre.org/techniques/T1528/) as a single point of failure by pairing the token with MFA. Full reference in @sec-attack-mapping.
+:::
+
 | Access Domain | Target Audience | Preferred Authentication Mechanism | Security Control |
 | :--- | :--- | :--- | :--- |
 | **Human Operators** | DBAs, Underwriters, Auditors | OIDC / OAuth2 + MFA | Short-lived tokens, mandatory 2FA. |

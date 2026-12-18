@@ -6,14 +6,14 @@
 
 ![](images/ch15-killchain.png){fig-alt="Simulated attack kill chain in six steps: 1 network recon, 2 port scan, 3 compromise app, then a foothold leads down to 4 DB access, 5 dump files, 6 data exfiltration." fig-align="center" width="100%"}
 
-| Phase | Red Team Attack Vector | Blue Team Defense Mechanism | Simulation Outcome |
-| :--- | :--- | :--- | :--- |
-| **1. Network Recon** | Sniff port 27017 traffic for raw BSON payloads. | Mutual TLS (mTLS) with internal CA verification. | **BLOCKED:** Traffic encrypted; connections without certificates dropped. |
-| **2. Auth Bypass** | Attempt anonymous connection and default SCRAM logins. | Mandatory X.509 Certificate Authentication. | **BLOCKED:** Connection rejected with `AuthenticationFailed`. |
-| **3. Privilege Escalation** | Compromised microservice executes `dropDatabase()`. | Granular RBAC Role (`role_kyc_service`). | **BLOCKED:** Operation failed with `Unauthorized`. |
-| **4. Data Exfiltration** | Direct `find()` query on customer table. | Client-Side Field Encryption (CSFLE / QE). | **NEUTRALIZED:** Attacker receives opaque `BinData(6)` payloads. |
-| **5. Storage Theft** | Stolen disk snapshot containing WiredTiger `.wt` files. | WiredTiger Encryption at Rest (`AES-256-GCM`). | **NEUTRALIZED:** File blocks unreadable without KMS keys. |
-| **6. Incident Detection** | Automated bulk querying of health documents. | Real-Time Audit Engine (Rule `WG-DET-02`). | **DETECTED:** SOC alerted within 2.1s; user revoked automatically. |
+| Phase | Red Team Attack Vector | Blue Team Defense Mechanism | Simulation Outcome | MITRE ATT&CK |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Network Recon** | Sniff port 27017 traffic for raw BSON payloads. | Mutual TLS (mTLS) with internal CA verification. | **BLOCKED:** Traffic encrypted; connections without certificates dropped. | [T1040](https://attack.mitre.org/techniques/T1040/) |
+| **2. Auth Bypass** | Attempt anonymous connection and default SCRAM logins. | Mandatory X.509 Certificate Authentication. | **BLOCKED:** Connection rejected with `AuthenticationFailed`. | [T1078](https://attack.mitre.org/techniques/T1078/), [T1110](https://attack.mitre.org/techniques/T1110/) |
+| **3. Privilege Escalation** | Compromised microservice executes `dropDatabase()`. | Granular RBAC Role (`role_kyc_service`). | **BLOCKED:** Operation failed with `Unauthorized`. | [T1548](https://attack.mitre.org/techniques/T1548/), [T1485](https://attack.mitre.org/techniques/T1485/) |
+| **4. Data Exfiltration** | Direct `find()` query on customer table. | Client-Side Field Encryption (CSFLE / QE). | **NEUTRALIZED:** Attacker receives opaque `BinData(6)` payloads. | [T1213](https://attack.mitre.org/techniques/T1213/) |
+| **5. Storage Theft** | Stolen disk snapshot containing WiredTiger `.wt` files. | WiredTiger Encryption at Rest (`AES-256-GCM`). | **NEUTRALIZED:** File blocks unreadable without KMS keys. | [T1005](https://attack.mitre.org/techniques/T1005/), [T1530](https://attack.mitre.org/techniques/T1530/) |
+| **6. Incident Detection** | Automated bulk querying of health documents. | Real-Time Audit Engine (Rule `WG-DET-02`). | **DETECTED:** SOC alerted within 2.1s; user revoked automatically. | [T1020](https://attack.mitre.org/techniques/T1020/) |
 
 ## Operational Appendix: Production Checklist for Woodgrove Insurance {#sec-ch15-checklist}
 
