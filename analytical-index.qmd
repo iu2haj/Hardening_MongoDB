@@ -22,7 +22,7 @@
 - **Keyfile vs X.509 Membership Authentication:** @sec-ch17, @sec-ch17-keyfile, @sec-ch17-x509, @sec-ch17-compare, @sec-ch03-pki, @sec-ch04-x509
 - **KYC (Know Your Customer):** @sec-ch01-modeling, @sec-ch02-lab2, @sec-ch05-matrix
 - **Liability & Accountability (Controller, Morrisons, NIS2, DORA):** @sec-ch16-responsibility, @sec-ch02-stride, @sec-ch13-filter
-- **MITRE ATT&CK Technique Mapping:** @sec-attack-mapping, @sec-ch02-stride, @sec-ch02-lab1, @sec-ch02-lab2, @sec-ch13-filter, @sec-ch14-rules
+- **MITRE ATT&CK Technique Mapping:** [Appendix](attack-mapping.qmd), @sec-ch02-stride, @sec-ch02-lab1, @sec-ch02-lab2, @sec-ch13-filter, @sec-ch14-rules
 - **MongoDB Atlas (Cloud Equivalents):** @sec-ch01-lab, @sec-ch02-actors, @sec-ch03-ear, @sec-ch04-ldap, @sec-ch05-views, @sec-ch06-verify, @sec-ch07-leakage, @sec-ch09-mapper, @sec-ch12-matrix, @sec-ch13-worm
 - **mTLS & OpenSSL PKI:** @sec-ch03, @sec-ch17-x509, @sec-ch17-hardening, @sec-ch15-killchain
 - **MongoDB Enterprise Server 9.0 (Versions & Compatibility):** @sec-ch01-platform, @sec-ch04-ldap, @sec-ch13-filter

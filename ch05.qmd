@@ -7,7 +7,7 @@
 Granting default roles like `readWrite` violates the Principle of Least Privilege (PoLP). Application services must be constrained strictly to their functional domains.
 
 ::: {.callout-note title="MITRE ATT&CK Techniques"}
-Least-privilege RBAC is the control that shrinks the blast radius of [T1078 — Valid Accounts](https://attack.mitre.org/techniques/T1078/) once an account is compromised, and it blocks [T1548 — Abuse Elevation Control Mechanism](https://attack.mitre.org/techniques/T1548/) and [T1068 — Exploitation for Privilege Escalation](https://attack.mitre.org/techniques/T1068/) from translating a foothold into full-database access. It also narrows what [T1069 — Permission Groups Discovery](https://attack.mitre.org/techniques/T1069/) can usefully enumerate. Full reference in @sec-attack-mapping.
+Least-privilege RBAC is the control that shrinks the blast radius of [T1078 — Valid Accounts](https://attack.mitre.org/techniques/T1078/) once an account is compromised, and it blocks [T1548 — Abuse Elevation Control Mechanism](https://attack.mitre.org/techniques/T1548/) and [T1068 — Exploitation for Privilege Escalation](https://attack.mitre.org/techniques/T1068/) from translating a foothold into full-database access. It also narrows what [T1069 — Permission Groups Discovery](https://attack.mitre.org/techniques/T1069/) can usefully enumerate. Full reference in [the MITRE ATT&CK appendix](attack-mapping.qmd).
 :::
 
 | Service / Role Identity | `customers` | `health_profiles` | `payment_methods` | `contracts` |

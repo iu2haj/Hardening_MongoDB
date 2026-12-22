@@ -13,7 +13,7 @@
 Each rule has a deadline. WG-DET-01 matters because of the refund rules: once a fraudulent payout leaves Woodgrove, recovering it depends on the receiving bank's cooperation, and an unauthorised SDD collection can be reclaimed by the payer for 13 months. WG-DET-02 matters because of the GDPR clock: the 72 hours of Art. 33 start when Woodgrove becomes *aware* of a breach. A detector that fires in seconds gives the incident team almost the entire window to contain the breach, assess the risk and decide whether Art. 34 letters are required, instead of discovering the breach eleven days later.
 
 ::: {.callout-note title="MITRE ATT&CK: Techniques These Rules Detect"}
-Each detection rule targets a specific attacker technique (full reference in @sec-attack-mapping):
+Each detection rule targets a specific attacker technique (full reference in [the MITRE ATT&CK appendix](attack-mapping.qmd)):
 
 - **WG-DET-01** (IBAN change on the payment collection) detects [T1565.001 — Data Manipulation: Stored Data Manipulation](https://attack.mitre.org/techniques/T1565/001/).
 - **WG-DET-02** (excessive reads on health profiles) detects [T1020 — Automated Exfiltration](https://attack.mitre.org/techniques/T1020/) and [T1213 — Data from Information Repositories](https://attack.mitre.org/techniques/T1213/).

@@ -4,7 +4,7 @@
 
 ## Applying STRIDE to the Insurance Database {#sec-ch02-stride}
 
-The final column maps each threat to the relevant [MITRE ATT&CK®](https://attack.mitre.org/) technique; the full technique reference, with detection coverage, is collected in @sec-attack-mapping.
+The final column maps each threat to the relevant [MITRE ATT&CK®](https://attack.mitre.org/) technique; the full technique reference, with detection coverage, is collected in [the MITRE ATT&CK appendix](attack-mapping.qmd).
 
 | Threat Category | Specific Vector in Woodgrove Context | Business & Regulatory Impact | Technical Mitigation | MITRE ATT&CK |
 | :--- | :--- | :--- | :--- | :--- |

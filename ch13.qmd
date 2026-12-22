@@ -14,7 +14,7 @@ Logging every database read introduces performance degradation and generates exc
 4. Read/Write operations on high-sensitivity collections (health profiles and payment methods, stored as `db_wg_9f4a.c_02_f3` and `db_wg_9f4a.c_03_b1` after @sec-ch09).
 
 ::: {.callout-note title="MITRE ATT&CK: What This Audit Trail Detects"}
-Each audited category maps to the attacker technique it is meant to surface (full reference in @sec-attack-mapping):
+Each audited category maps to the attacker technique it is meant to surface (full reference in [the MITRE ATT&CK appendix](attack-mapping.qmd)):
 
 - Authentication failures → [T1110 — Brute Force](https://attack.mitre.org/techniques/T1110/).
 - User/role mutations and DDL → [T1098 — Account Manipulation](https://attack.mitre.org/techniques/T1098/) and [T1136 — Create Account](https://attack.mitre.org/techniques/T1136/) (an attacker planting a rogue admin user for persistence).

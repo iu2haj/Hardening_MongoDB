@@ -7,7 +7,7 @@ This advanced topic integrates **Chapter 3** (@sec-ch03), in particular the inte
 :::
 
 ::: {.callout-note title="MITRE ATT&CK Techniques"}
-[T1552.001 — Credentials In Files](https://attack.mitre.org/techniques/T1552/001/) (reading the keyfile or `member.pem`); [T1078 — Valid Accounts](https://attack.mitre.org/techniques/T1078/) (authenticating as `__system`); [T1003 — OS Credential Dumping](https://attack.mitre.org/techniques/T1003/); [T1021.004 — Remote Services: SSH](https://attack.mitre.org/techniques/T1021/004/) for movement between cluster nodes. Full reference in @sec-attack-mapping.
+[T1552.001 — Credentials In Files](https://attack.mitre.org/techniques/T1552/001/) (reading the keyfile or `member.pem`); [T1078 — Valid Accounts](https://attack.mitre.org/techniques/T1078/) (authenticating as `__system`); [T1003 — OS Credential Dumping](https://attack.mitre.org/techniques/T1003/); [T1021.004 — Remote Services: SSH](https://attack.mitre.org/techniques/T1021/004/) for movement between cluster nodes. Full reference in [the MITRE ATT&CK appendix](attack-mapping.qmd).
 :::
 
 ::: {.callout-important title="Scope and Intent"}
