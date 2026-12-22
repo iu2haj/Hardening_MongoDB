@@ -1,0 +1,18 @@
+% ---------------------------------------------------------------------------
+% Table layout tweaks for the A5 booklet edition.
+% Quarto renders Markdown pipe tables as LaTeX `longtable` environments, which
+% break at the current page boundary. If a table begins in the last few lines
+% of a page it is split across two pages. These rules address both requests:
+%   1. Start a table on a fresh page when too little space remains, so a table
+%      that fits on one page is not split just because it began near the bottom.
+%   2. Render tables in a slightly smaller font so wide tables fit the A5 width
+%      and are more likely to occupy a single page.
+% ---------------------------------------------------------------------------
+\usepackage{etoolbox}
+\usepackage{needspace}
+
+% If fewer than ~14 lines remain on the page, break before the table starts.
+\BeforeBeginEnvironment{longtable}{\needspace{14\baselineskip}}
+
+% Compact table font (body text stays at the document's 11pt).
+\AtBeginEnvironment{longtable}{\footnotesize}

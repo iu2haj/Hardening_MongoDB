@@ -70,18 +70,27 @@ format:
     number-sections: true
   pdf:
     documentclass: book
-    papersize: a4
+    # A5 pages so that, when printed 2-up as a booklet on A4, the text is NOT
+    # shrunk and stays at its authored size.
+    papersize: a5
+    # Larger base font for comfortable reading at A5 booklet size.
+    fontsize: 11pt
     toc: true
     number-sections: true
     colorlinks: true
-    # DRAFT watermark on every PDF page; remove this line for a final release.
-    include-in-header: draft-watermark.tex
+    include-in-header:
+      # DRAFT watermark on every PDF page; remove this line for a final release.
+      - draft-watermark.tex
+      # Bigger-font-friendly table layout: keep tables compact and stop a long
+      # table from starting in the last lines of a page (which splits it).
+      - pdf-tweaks.tex
     include-before-body: cover.tex
+    # Tighter margins suited to A5, with a slightly wider inner (binding) edge.
     geometry:
-      - top=25mm
-      - bottom=25mm
-      - left=25mm
-      - right=25mm
+      - inner=16mm
+      - outer=12mm
+      - top=14mm
+      - bottom=16mm
   epub:
     cover-image: images/cover.jpg
     toc: true
