@@ -1,10 +1,43 @@
-% DRAFT watermark on every page of the PDF edition.
-% To remove the watermark for a final release, delete the line
-%   include-in-header: draft-watermark.tex
-% from the `pdf:` block in _quarto.yml (or comment it out).
+% ===========================================================================
+% DRAFT watermark — shown on every page of the PDF edition.
+% ===========================================================================
+% This file is pulled into the PDF preamble via the `pdf:` block of
+% _quarto.yml (include-in-header). It affects the PDF only; the HTML and EPUB
+% editions are never watermarked.
+%
+% TO REMOVE THE WATERMARK for a final (non-draft) release, delete or comment
+% out this line in the `pdf:` block of _quarto.yml:
+%     include-in-header:
+%       - draft-watermark.tex   <-- remove this entry
+% (Leaving the file here but unreferenced also works.)
+% ---------------------------------------------------------------------------
+
 \usepackage{draftwatermark}
+
+% --- Text -------------------------------------------------------------------
+% The word stamped diagonally across each page. Change it for a different
+% status, e.g. {CONFIDENTIAL}, {REVIEW COPY}, {NOT FOR DISTRIBUTION}.
 \SetWatermarkText{DRAFT}
-% Scale of the diagonal text. Lower = smaller; 1.5 is a modest, unobtrusive size.
+
+% --- Size -------------------------------------------------------------------
+% Scale factor of the diagonal text relative to the page. Lower = smaller.
+%   ~1.0 = discreet,  1.5 = modest/unobtrusive (current),  4+ = fills the page.
+% On the small A5 page a value around 1.5 keeps the stamp readable without
+% overwhelming the body text. (Alternatively, set an absolute size instead of
+% a scale with \SetWatermarkFontSize{...}, e.g. \SetWatermarkFontSize{4cm};
+% use one or the other, not both.)
 \SetWatermarkScale{1.5}
-% 0 = black, 1 = white. 0.9 is a light grey that stays legible under the body text.
+
+% --- Colour / intensity -----------------------------------------------------
+% Greyscale lightness of the stamp: 0 = solid black, 1 = white (invisible).
+%   0.9 = a light grey that is clearly visible yet stays legible UNDER the
+%   body text. Lower it (e.g. 0.85) for a darker, more assertive stamp; raise
+%   it (e.g. 0.95) for a fainter one.
 \SetWatermarkLightness{0.9}
+
+% --- Optional tweaks (disabled; uncomment to use) ---------------------------
+% Colour instead of grey (overrides \SetWatermarkLightness). Faint red:
+%   \SetWatermarkColor[rgb]{0.95,0.85,0.85}
+% Rotation angle of the text in degrees (the package default suits portrait
+% pages; 0 would make it horizontal):
+%   \SetWatermarkAngle{55}
