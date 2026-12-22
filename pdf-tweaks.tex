@@ -1,18 +1,37 @@
 % ---------------------------------------------------------------------------
-% Table layout tweaks for the A5 booklet edition.
-% Quarto renders Markdown pipe tables as LaTeX `longtable` environments, which
-% break at the current page boundary. If a table begins in the last few lines
-% of a page it is split across two pages. These rules address both requests:
-%   1. Start a table on a fresh page when too little space remains, so a table
-%      that fits on one page is not split just because it began near the bottom.
-%   2. Render tables in a slightly smaller font so wide tables fit the A5 width
-%      and are more likely to occupy a single page.
+% PDF (A5 booklet) layout tweaks.
 % ---------------------------------------------------------------------------
 \usepackage{etoolbox}
 \usepackage{needspace}
+\usepackage{fvextra}
 
-% If fewer than ~14 lines remain on the page, break before the table starts.
-\BeforeBeginEnvironment{longtable}{\needspace{14\baselineskip}}
+% --- Tables -----------------------------------------------------------------
+% 1) Start a table on a fresh page when too little space remains, so a table
+%    that fits on one page is not split just because it began near the bottom.
+\BeforeBeginEnvironment{longtable}{\needspace{10\baselineskip}}
 
-% Compact table font (body text stays at the document's 11pt).
+% 2) Compact table font (body text stays at the document's 11pt).
 \AtBeginEnvironment{longtable}{\footnotesize}
+
+% 3) Show a multi-page table's column header on the FIRST page only, so a table
+%    that spills onto a second page does not repeat ("double") its header.
+%    Pandoc emits the header via \endhead (which repeats on every page) and,
+%    for our caption-less tables, no \endfirsthead; aliasing the two makes the
+%    header a first-page-only head.
+\AtBeginDocument{\let\endhead\endfirsthead}
+
+% --- Callouts / highlighted boxes -------------------------------------------
+% Keep a callout (Quarto renders these as tcolorbox) from starting with only a
+% couple of lines at the bottom of a page: if fewer than ~6 lines remain, break
+% to the next page before the box begins.
+\AtBeginDocument{%
+  \ifcsdef{tcolorbox}{\BeforeBeginEnvironment{tcolorbox}{\needspace{6\baselineskip}}}{}%
+}
+
+% --- Code blocks ------------------------------------------------------------
+% Wrap long code lines instead of letting them run past the right margin.
+% breaklines wraps at spaces; breakanywhere also breaks very long unbroken
+% tokens (URLs, base64, long flags). commandchars keeps syntax highlighting.
+\AtBeginDocument{%
+  \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}%
+}
