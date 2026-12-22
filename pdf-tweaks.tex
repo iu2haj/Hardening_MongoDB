@@ -36,17 +36,20 @@
   \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}%
 }
 
-% --- Running header and lonely headings -------------------------------------
-% Applied at begin-document so these wrap the final (post-package) definitions.
+% --- Running header ---------------------------------------------------------
+% Smaller, mixed-case running header. The book-class default is full-size and
+% uppercased, so long chapter/section titles overflow the narrow A5 header
+% line; \footnotesize and no uppercasing keep it on one line. Defined at the
+% preamble top level (NOT inside a hook) so the single #1 is handled normally
+% and never reaches the LaTeX mark machinery as a literal parameter token.
+\renewcommand{\chaptermark}[1]{\markboth{\footnotesize #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\footnotesize #1}}
+
+% --- Don't leave a section heading stranded at the bottom of a page ----------
+% Require a few lines of room after a heading; otherwise push the heading to
+% the next page so it stays with its text. No #-parameters here, so it is safe
+% inside the begin-document hook (where it wraps the final \section, etc.).
 \AtBeginDocument{%
-  % 1) Smaller, mixed-case running header. The book-class default is full-size
-  %    and uppercased, so long chapter/section titles overflow the narrow A5
-  %    header line; \footnotesize and no uppercasing keep it on one line.
-  \renewcommand{\chaptermark}[1]{\markboth{\footnotesize ##1}{}}%
-  \renewcommand{\sectionmark}[1]{\markright{\footnotesize ##1}}%
-  % 2) Never leave a (sub)section heading stranded at the bottom of a page.
-  %    Require a few lines of room after the heading; otherwise push the
-  %    heading to the next page so it stays with its text.
   \let\wgsection\section
   \renewcommand{\section}{\needspace{4\baselineskip}\wgsection}%
   \let\wgsubsection\subsection
