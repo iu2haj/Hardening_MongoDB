@@ -1,4 +1,4 @@
-# MITRE ATT&CK Technique Reference {#sec-attack-mapping .unnumbered}
+# MITRE ATT&CK Technique Reference {#sec-attack-mapping}
 
 This appendix is the single authoritative mapping between the threats and detection techniques discussed throughout the book and the [MITRE ATT&CK®](https://attack.mitre.org/) framework (Adversarial Tactics, Techniques, and Common Knowledge). Every technique identifier links to its official page on `attack.mitre.org`. Where a chapter refers to a threat or a detection, it cites the technique code shown here.
 
