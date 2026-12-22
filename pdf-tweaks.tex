@@ -35,3 +35,22 @@
 \AtBeginDocument{%
   \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}%
 }
+
+% --- Running header and lonely headings -------------------------------------
+% Applied at begin-document so these wrap the final (post-package) definitions.
+\AtBeginDocument{%
+  % 1) Smaller, mixed-case running header. The book-class default is full-size
+  %    and uppercased, so long chapter/section titles overflow the narrow A5
+  %    header line; \footnotesize and no uppercasing keep it on one line.
+  \renewcommand{\chaptermark}[1]{\markboth{\footnotesize ##1}{}}%
+  \renewcommand{\sectionmark}[1]{\markright{\footnotesize ##1}}%
+  % 2) Never leave a (sub)section heading stranded at the bottom of a page.
+  %    Require a few lines of room after the heading; otherwise push the
+  %    heading to the next page so it stays with its text.
+  \let\wgsection\section
+  \renewcommand{\section}{\needspace{4\baselineskip}\wgsection}%
+  \let\wgsubsection\subsection
+  \renewcommand{\subsection}{\needspace{4\baselineskip}\wgsubsection}%
+  \let\wgsubsubsection\subsubsection
+  \renewcommand{\subsubsection}{\needspace{4\baselineskip}\wgsubsubsection}%
+}
