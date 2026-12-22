@@ -32,3 +32,13 @@ Along the way, you will confront the real trade-offs that separate lab demos fro
 Security is never a single feature you toggle on a Friday afternoon. It is a series of deliberate, overlapping barriers designed so that when one layer bends—and eventually, one always does—the next layer holds.
 
 Let us start by building the target, breaking it, and securing it from the ground up.
+
+::: {.callout-note title="A Note on the Name 'Woodgrove'"}
+**Woodgrove Insurance does not exist.** The company, its employees, its policyholders, and every record in this book are entirely invented, and any resemblance to a real organization or person is coincidental. The name is a deliberate nod to a long-standing convention in technical writing.
+
+For decades, software vendors and standards bodies have populated their documentation, demos, and case studies with a recurring cast of *fictitious* companies, precisely so that examples can feel concrete without naming a real business, borrowing a real trademark, or—most importantly in a security book—exposing anyone's real data. The reserved domains `example.com` and `example.org` (set aside by **RFC 2606**) serve the same purpose for network addresses, and the generic "**Acme Corp.**" has played the stand-in villain and customer since the earliest engineering manuals.
+
+**"Woodgrove"** belongs to Microsoft's well-known roster of placeholder brands—alongside *Contoso*, *Fabrikam*, *Northwind Traders*, and *Adventure Works*—where **Woodgrove Bank** is the one reserved for banking and financial-services scenarios, and appears throughout identity, payments, and compliance examples. Because insurance and pensions sit squarely in that regulated, money-and-identity world, the name fits this case study naturally. We have simply re-cast Microsoft's fictional financial brand as an insurer and pension administrator.
+
+Using an established placeholder name is more than a stylistic choice. It signals, unmistakably, that the IBANs, medical codes, incomes, and credentials you are about to encrypt, attack, and audit are **synthetic**—safe to print, safe to break, and safe to reason about—while the engineering lessons drawn from them are entirely real.
+:::
